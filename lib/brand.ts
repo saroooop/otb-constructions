@@ -38,7 +38,7 @@ export const brand = {
   motto:     '…Innovating Tomorrow, Engineering Today',
   strapline: 'Building and civil engineering construction across South Africa',
   /** Said wherever the UK branch is relevant. SA first, always. */
-  reach:     'South Africa, with a branch in the United Kingdom',
+  reach:     'South Africa, with offices in Nigeria and the United Kingdom',
 
   /* ── Contact ──────────────────────────────────────────── */
   email:        'info@lkmd.co.za',
@@ -50,36 +50,59 @@ export const brand = {
   officeHours:  '08:00 to 17:00, Monday to Friday',
 
   /**
-   * The four South African offices in the order the brief lists them, with
-   * the United Kingdom branch after them. The business is South African;
-   * the UK is a branch, and the ordering says so.
+   * The offices, head offices first.
+   *
+   * LKMD run two head offices — Centurion for Africa and Chelmsford for
+   * Europe — with the remaining South African offices and the Lagos office
+   * under them. `role` carries the head-office title and is empty for the
+   * others, so the pages can label the two without hard-coding which is
+   * which. Every entry has its own `country` because the directions link
+   * builds a map query from it; before Nigeria and the UK branch were
+   * labelled, that query appended "South Africa" to all of them and sent
+   * anyone asking for the Chelmsford office to the wrong continent.
    */
   addresses: [
     {
       id: 'centurion',
       label: 'Centurion',
+      role: 'African Head Office',
+      country: 'South Africa',
       lines: ['153 Panorama Road', 'Rooihuiskraal Ext 6', 'Centurion, 0157'],
+    },
+    {
+      id: 'united-kingdom',
+      label: 'United Kingdom',
+      role: 'Europe Head Office',
+      country: 'United Kingdom',
+      lines: ['80 Baddow Road', 'Chelmsford, Essex CM2 7PJ', 'United Kingdom'],
     },
     {
       id: 'cape-town',
       label: 'Cape Town',
+      role: '',
+      country: 'South Africa',
       lines: ['7th Floor, Mandela Rhodes Place', 'Cnr Wale & Burg Streets', 'Cape Town'],
     },
     {
       id: 'durban',
       label: 'Durban',
+      role: '',
+      country: 'South Africa',
       lines: ['Durban Spaces, 2 Ncondo Place', 'Ridgeside, Umhlanga', 'Durban'],
     },
     {
       id: 'east-london',
       label: 'East London',
+      role: '',
+      country: 'South Africa',
       lines: ['1–3 Cavendish Road', 'Vincent', 'East London'],
     },
     {
-      id: 'united-kingdom',
-      label: 'United Kingdom',
-      lines: ['80 Baddow Road', 'Chelmsford, Essex CM2 7PJ', 'United Kingdom'],
-      branch: true,
+      id: 'lagos',
+      label: 'Lagos',
+      role: '',
+      country: 'Nigeria',
+      lines: ['Black Rose 2, Victoria Crest 2', 'Off Orchid Road, Lekki', 'Lagos, Nigeria'],
     },
   ],
 

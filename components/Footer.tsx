@@ -74,7 +74,7 @@ export default function Footer() {
           >
             {brand.strapline}. {brand.tagline}
             <br />
-            <span style={{ color: '#6E8399' }}>With a branch in the United Kingdom.</span>
+            <span style={{ color: '#6E8399' }}>With offices in Nigeria and the United Kingdom.</span>
           </p>
         </div>
 

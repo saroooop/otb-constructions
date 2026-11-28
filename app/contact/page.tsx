@@ -147,16 +147,24 @@ export default function ContactPage() {
           <Reveal>
             <p className="eyebrow" style={{ marginBottom: 22 }}>Our offices</p>
             <h2 className="display-sm" style={{ maxWidth: 560, marginBottom: 44 }}>
-              Four offices across South Africa.
+              Two head offices, and four more besides.
             </h2>
           </Reveal>
 
           <div
             className="office-grid"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4 }}
           >
             {brand.addresses.map((a, i) => {
-              const query = encodeURIComponent(`${a.lines.join(', ')}, South Africa`);
+              /*
+               * The map query needs the country, but the UK and Lagos address
+               * lines already end with it — appending blindly gave Google
+               * "United Kingdom, United Kingdom".
+               */
+              const written = a.lines.join(', ');
+              const query = encodeURIComponent(
+                written.endsWith(a.country) ? written : `${written}, ${a.country}`,
+              );
               return (
                 <Reveal key={a.id} delay={i * 80}>
                   {/* id anchors the footer links: /contact#centurion etc. */}
@@ -168,7 +176,17 @@ export default function ContactPage() {
                     }}
                   >
                     <MapPin size={18} strokeWidth={1.9} color={brand.color.red} />
-                    <h3 style={{ fontSize: '1.08rem', margin: '16px 0 12px' }}>{a.label}</h3>
+                    {a.role && (
+                      <p
+                        className="eyebrow"
+                        style={{ marginTop: 16, marginBottom: 0, fontSize: '0.64rem' }}
+                      >
+                        {a.role}
+                      </p>
+                    )}
+                    <h3 style={{ fontSize: '1.08rem', margin: `${a.role ? 8 : 16}px 0 12px` }}>
+                      {a.label}
+                    </h3>
                     <address
                       style={{
                         fontStyle: 'normal', fontSize: '0.89rem',
