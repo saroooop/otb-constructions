@@ -176,15 +176,24 @@ export default function ContactPage() {
                     }}
                   >
                     <MapPin size={18} strokeWidth={1.9} color={brand.color.red} />
-                    {a.role && (
-                      <p
-                        className="eyebrow"
-                        style={{ marginTop: 16, marginBottom: 0, fontSize: '0.64rem' }}
-                      >
-                        {a.role}
-                      </p>
-                    )}
-                    <h3 style={{ fontSize: '1.08rem', margin: `${a.role ? 8 : 16}px 0 12px` }}>
+                    {/*
+                      Every card is titled, so a reader is never left guessing
+                      what an office is. The head offices carry their own
+                      title; the rest are regional offices, which is the term
+                      the industry uses — a local office serves only its own
+                      town, a regional one covers an area, and these cover
+                      areas.
+                    */}
+                    <p
+                      className="eyebrow"
+                      style={{
+                        marginTop: 16, marginBottom: 0, fontSize: '0.64rem',
+                        color: a.role ? undefined : '#8A99A8',
+                      }}
+                    >
+                      {a.role || 'Regional Office'}
+                    </p>
+                    <h3 style={{ fontSize: '1.08rem', margin: '8px 0 12px' }}>
                       {a.label}
                     </h3>
                     <address

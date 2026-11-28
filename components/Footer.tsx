@@ -145,10 +145,20 @@ export default function Footer() {
               </Link>
             ))}
 
+            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #22344A' }}>
+              <span
+                style={{
+                  display: 'block', fontSize: '0.62rem', fontWeight: 700,
+                  textTransform: 'uppercase', letterSpacing: '0.12em',
+                  color: '#6E8399', marginBottom: 6,
+                }}
+              >
+                Regional Offices
+              </span>
+            </div>
             <div
               style={{
                 display: 'flex', flexWrap: 'wrap', gap: '0 18px',
-                marginTop: 12, paddingTop: 12, borderTop: '1px solid #22344A',
               }}
             >
               {brand.addresses.filter(a => !a.role).map(a => (
