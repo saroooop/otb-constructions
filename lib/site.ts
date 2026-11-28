@@ -58,7 +58,7 @@ export const home = {
     'LKMD Construction plans, designs and builds schools, housing, public buildings, industrial facilities and civil infrastructure for clients across South Africa.',
   heroHeadline: 'Quality building and civil engineering, delivered on time and within budget',
   heroBody:
-    'LKMD Construction is a multi-disciplinary construction company. We plan, design and build for government, commercial, industrial and residential clients across South Africa, from offices in Centurion, Cape Town, Durban and East London.',
+    'LKMD Construction is a multi-disciplinary construction company. We plan, design and build for government, commercial, industrial and residential clients across South Africa, from our African head office in Centurion and offices in Cape Town, Durban and East London, with further offices in the United Kingdom and Nigeria.',
   introHeading: 'A one-stop shop for planning, design and construction',
   introBody:
     'Our range of skills means one company can take your project from early planning and design through to construction and handover. Clients get strong technical competence, local knowledge and a team that stays responsive from start to finish.',

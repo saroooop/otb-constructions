@@ -7,7 +7,7 @@ import { brand } from '@/lib/brand';
 export const metadata: Metadata = {
   title: 'Contact Us | LKMD Construction',
   description:
-    'Contact LKMD Construction in Centurion, Cape Town, Durban or East London to discuss your construction or engineering project.',
+    'Contact LKMD Construction in South Africa, the United Kingdom or Nigeria to discuss your construction or engineering project.',
 };
 
 export default function ContactPage() {

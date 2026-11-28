@@ -39,7 +39,7 @@ export default async function HomePage() {
         <HeroMedia images={heroImages} video="/video/lkmd.mp4" poster="/lkmd-poster.jpg" />
 
         <div
-          className="container"
+          className="container hero-pad"
           style={{ position: 'relative', zIndex: 2, paddingTop: 200 }}
         >
           <div className="fade-in" style={{ maxWidth: 960 }}>
@@ -48,10 +48,18 @@ export default async function HomePage() {
               <br />
               civil engineering,
               <br />
-              <span style={{ borderBottom: `6px solid ${brand.color.red}`, paddingBottom: 4 }}>
+              {/*
+                The rule is an inline border, and an inline box that wraps gets
+                the border drawn under every line fragment — on a phone this
+                headline wraps and the rule read as a strikethrough through
+                "and within budget". Below the breakpoint the border comes off
+                and a standalone rule sits under the headline instead.
+              */}
+              <span className="hero-underline" style={{ paddingBottom: 4 }}>
                 delivered on time and within budget
               </span>
             </h1>
+            <div className="hero-rule" aria-hidden />
 
             {/* The brief places the tagline under the headline. */}
             <p
@@ -143,7 +151,7 @@ export default async function HomePage() {
             {[
               brand.registrations.cidb ? `CIDB grading ${brand.registrations.cidb}` : '',
               brand.registrations.bbbee ? `B-BBEE ${brand.registrations.bbbee}` : '',
-              'Offices in Centurion, Cape Town, Durban and East London',
+              'Offices in South Africa, the United Kingdom and Nigeria',
             ]
               .filter(Boolean)
               .map((t, i, all) => (
