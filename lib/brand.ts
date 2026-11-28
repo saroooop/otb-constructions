@@ -71,7 +71,7 @@ export const brand = {
     },
     {
       id: 'united-kingdom',
-      label: 'United Kingdom',
+      label: 'Chelmsford',
       role: 'Europe Head Office',
       country: 'United Kingdom',
       lines: ['80 Baddow Road', 'Chelmsford, Essex CM2 7PJ', 'United Kingdom'],

@@ -112,22 +112,61 @@ export default function Footer() {
             Our offices
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 18px', marginBottom: 18 }}>
-            {brand.addresses.map(a => (
+          {/*
+            The two head offices are named as such, the rest run as a plain
+            list. A flat row of six gave no clue which of them is the one to
+            write to, and the contact page makes the distinction — the footer
+            should not contradict it.
+          */}
+          <div style={{ marginBottom: 18 }}>
+            {brand.addresses.filter(a => a.role).map(a => (
               <Link
                 key={a.id}
                 href={`/contact#${a.id}`}
                 prefetch={false}
                 style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  fontSize: '0.85rem', color: '#8198AE',
-                  textDecoration: 'none', marginBottom: 10,
+                  display: 'block', fontSize: '0.85rem', color: '#8198AE',
+                  textDecoration: 'none', marginBottom: 12,
                 }}
               >
-                <MapPin size={13} strokeWidth={1.9} />
-                {a.label}
+                <span
+                  style={{
+                    display: 'block', fontSize: '0.62rem', fontWeight: 700,
+                    textTransform: 'uppercase', letterSpacing: '0.12em',
+                    color: '#6E8399', marginBottom: 3,
+                  }}
+                >
+                  {a.role}
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <MapPin size={13} strokeWidth={1.9} style={{ flexShrink: 0 }} />
+                  {a.label}, {a.country}
+                </span>
               </Link>
             ))}
+
+            <div
+              style={{
+                display: 'flex', flexWrap: 'wrap', gap: '0 18px',
+                marginTop: 12, paddingTop: 12, borderTop: '1px solid #22344A',
+              }}
+            >
+              {brand.addresses.filter(a => !a.role).map(a => (
+                <Link
+                  key={a.id}
+                  href={`/contact#${a.id}`}
+                  prefetch={false}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 6,
+                    fontSize: '0.85rem', color: '#8198AE',
+                    textDecoration: 'none', marginBottom: 10,
+                  }}
+                >
+                  <MapPin size={13} strokeWidth={1.9} />
+                  {a.label}, {a.country}
+                </Link>
+              ))}
+            </div>
           </div>
 
           <a
