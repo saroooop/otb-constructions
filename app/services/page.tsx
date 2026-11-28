@@ -6,6 +6,7 @@ import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
 import { services, expertise } from '@/lib/site';
 import { brand } from '@/lib/brand';
+import { plateSrcSet } from '@/lib/media';
 
 export const metadata: Metadata = {
   title: 'Construction & Engineering Services | LKMD Construction',
@@ -85,7 +86,7 @@ export default function ServicesPage() {
               <Reveal key={s.slug} delay={(i % 3) * 100}>
                 <Link href={`/services/${s.slug}`} className="tile" style={{ height: '100%' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.image} alt={s.title} loading="lazy" decoding="async" />
+                  <img src={s.image} srcSet={plateSrcSet(s.image)} sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={s.title} loading="lazy" decoding="async" />
                   <span className="tile-body">
                     <span className="tile-rule" style={{ display: 'block' }} />
                     <span className="tile-title" style={{ display: 'block' }}>{s.title}</span>

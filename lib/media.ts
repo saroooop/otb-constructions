@@ -433,9 +433,52 @@ export function getProjectMedia(slug: string): ProjectMedia | undefined {
  * smaller file.
  */
 const PLATES_WITH_CARDS = new Set([
-  'concrete', 'highrise', 'skybridge', 'site-team',
-  'engineers-laptop', 'tower', 'crane-sunset',
+  'bokeh', 'children', 'clinic-team', 'community',
+  'community-workshop', 'concrete', 'crane-sunset', 'development-handover',
+  'development-mixeduse', 'drawings', 'drawings-night', 'engineer-orange',
+  'engineer-span', 'engineer-white', 'engineers-laptop', 'handshake',
+  'helmet', 'highrise', 'hivis', 'refurb-facade',
+  'refurb-interior', 'road-surfacing', 'roadworks-verge', 'scaffold-crew',
+  'site-team', 'skybridge', 'switchboard', 'team-lineup',
+  'tower', 'turbines',
 ]);
+
+/**
+ * A srcset for a full-bleed hero plate.
+ *
+ * The hero is 1800 px wide and around half a megabyte. On a phone it fills a
+ * 390 px screen, so almost all of that is pixels nobody sees — and unlike the
+ * gallery it loads on every single page view, before anything else. Each
+ * project hero already has an 800 px twin at card.jpg, and the stock plates
+ * have theirs under /lkmd/cards/.
+ *
+ * Returns undefined when no twin is known, which leaves the plain src alone
+ * rather than inventing a path that would 404.
+ */
+export function heroSrcSet(src: string): string | undefined {
+  const project = /^(\/projects\/[a-z0-9-]+\/)hero\.jpg$/.exec(src);
+  if (project) return `${project[1]}card.jpg 800w, ${src} 1800w`;
+
+  const plate = /^\/lkmd\/([a-z0-9-]+)\.jpg$/.exec(src);
+  if (plate && PLATES_WITH_CARDS.has(plate[1])) {
+    return `/lkmd/cards/${plate[1]}.jpg 800w, ${src} 1800w`;
+  }
+  return undefined;
+}
+
+/**
+ * A srcset for a stock plate shown in a card or tile.
+ *
+ * Every plate in /lkmd/ now has an 800 px twin. The named set is still the
+ * guard rather than a blind path rewrite: a project's picture can come from
+ * Supabase, and an unknown name rewritten into /cards/ would be a 404 instead
+ * of a smaller file.
+ */
+export function plateSrcSet(src: string): string | undefined {
+  const m = /^\/lkmd\/([a-z0-9-]+)\.jpg$/.exec(src);
+  if (!m || !PLATES_WITH_CARDS.has(m[1])) return undefined;
+  return `/lkmd/cards/${m[1]}.jpg 800w, ${src} 1800w`;
+}
 
 /** The card-sized twin of a plate, or the plate itself if it has none. */
 export function cardVariant(src: string): string {

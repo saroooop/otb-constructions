@@ -18,6 +18,21 @@ import type { GalleryImage } from '@/lib/media';
  * Images below the fold are lazy so a long gallery costs nothing on first
  * paint; the first row is eager so it is never blank when it scrolls in.
  */
+/**
+ * The 800 px twin of a gallery plate, as a srcset.
+ *
+ * Every gallery plate is written by us into /projects/<slug>/NN.jpg with a
+ * matching NN-sm.jpg beside it, so the name can be derived. The match is
+ * deliberately strict and returns undefined on anything else: a picture that
+ * did not come from that pipeline has no twin, and guessing one would turn a
+ * working image into a 404.
+ */
+function small(src: string): string | undefined {
+  const m = /^(\/projects\/[a-z0-9-]+\/)(\d\d)\.jpg$/.exec(src);
+  if (!m) return undefined;
+  return `${m[1]}${m[2]}-sm.jpg 800w, ${src} 1800w`;
+}
+
 export default function ProjectGallery({
   images,
   title,
@@ -44,6 +59,15 @@ export default function ProjectGallery({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={img.src}
+            srcSet={small(img.src)}
+            /*
+             * On a phone the grid is a single column, so each tile is about
+             * 390 px wide and the 1800 px plate behind it is roughly 600 KB of
+             * pixels nobody sees. Fifteen of those is nearly six megabytes on
+             * a mobile connection. `sizes` tells the browser the real tile
+             * width so it takes the 800 px twin instead.
+             */
+            sizes="(max-width: 520px) 100vw, (max-width: 860px) 50vw, 33vw"
             alt={img.alt}
             loading={i < 3 ? 'eager' : 'lazy'}
             decoding="async"

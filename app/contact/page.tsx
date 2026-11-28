@@ -187,7 +187,7 @@ export default function ContactPage() {
                     <p
                       className="eyebrow"
                       style={{
-                        marginTop: 16, marginBottom: 0, fontSize: '0.64rem',
+                        marginTop: 16, marginBottom: 0, fontSize: '0.72rem',
                         color: a.role ? undefined : '#8A99A8',
                       }}
                     >

@@ -7,6 +7,7 @@ import CtaBand from '@/components/CtaBand';
 import { home, services, clients } from '@/lib/site';
 import { getProjects } from '@/lib/db';
 import { brand } from '@/lib/brand';
+import { plateSrcSet } from '@/lib/media';
 
 export const metadata: Metadata = {
   title: home.title,
@@ -243,7 +244,7 @@ export default async function HomePage() {
               <Reveal key={s.slug} delay={(i % 3) * 100}>
                 <Link href={`/services/${s.slug}`} className="tile" style={{ height: '100%' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.image} alt={s.title} loading="lazy" decoding="async" />
+                  <img src={s.image} srcSet={plateSrcSet(s.image)} sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={s.title} loading="lazy" decoding="async" />
                   <span className="tile-body">
                     <span className="tile-rule" style={{ display: 'block' }} />
                     <span className="tile-title" style={{ display: 'block' }}>{s.title}</span>
@@ -292,7 +293,7 @@ export default async function HomePage() {
               <Reveal key={p.slug} delay={(i % 3) * 90}>
                 <Link href={`/projects/${p.slug}`} className="tile" style={{ height: '100%' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt={`${p.title} – ${p.town}`} loading="lazy" decoding="async" />
+                  <img src={p.image} srcSet={plateSrcSet(p.image)} sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={`${p.title} – ${p.town}`} loading="lazy" decoding="async" />
                   <span className="tile-body">
                     <span className="tile-rule" style={{ display: 'block' }} />
                     <span className="tile-title" style={{ display: 'block' }}>

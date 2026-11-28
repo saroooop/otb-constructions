@@ -1,4 +1,5 @@
 import HeroMedia from '@/components/HeroMedia';
+import { heroSrcSet } from '@/lib/media';
 import { brand } from '@/lib/brand';
 
 /**
@@ -47,6 +48,8 @@ export default function PageHero({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={image}
+            srcSet={heroSrcSet(image)}
+            sizes="100vw"
             alt=""
             fetchPriority="high"
             className="kenburns"

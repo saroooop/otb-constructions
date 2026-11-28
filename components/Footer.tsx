@@ -131,7 +131,7 @@ export default function Footer() {
               >
                 <span
                   style={{
-                    display: 'block', fontSize: '0.62rem', fontWeight: 700,
+                    display: 'block', fontSize: '0.75rem', fontWeight: 700,
                     textTransform: 'uppercase', letterSpacing: '0.12em',
                     color: '#6E8399', marginBottom: 3,
                   }}
@@ -148,7 +148,7 @@ export default function Footer() {
             <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #22344A' }}>
               <span
                 style={{
-                  display: 'block', fontSize: '0.62rem', fontWeight: 700,
+                  display: 'block', fontSize: '0.75rem', fontWeight: 700,
                   textTransform: 'uppercase', letterSpacing: '0.12em',
                   color: '#6E8399', marginBottom: 6,
                 }}

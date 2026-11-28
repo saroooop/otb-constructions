@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { heroSrcSet } from '@/lib/media';
 
 /**
  * Cinematic hero backdrop.
@@ -112,6 +113,8 @@ export default function HeroMedia({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={img.src}
+            srcSet={heroSrcSet(img.src)}
+            sizes="100vw"
             alt={img.alt}
             className="kenburns"
             style={{
