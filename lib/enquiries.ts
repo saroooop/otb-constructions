@@ -81,7 +81,7 @@ async function sendEmail(enquiry: Enquiry): Promise<boolean> {
   const to = process.env.CONTACT_TO;
   if (!apiKey || !to) return false;
 
-  const from = process.env.CONTACT_FROM || 'enquiries@otbconstructions.com';
+  const from = process.env.CONTACT_FROM || 'enquiries@lkmd.co.za';
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
