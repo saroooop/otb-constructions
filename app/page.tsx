@@ -4,7 +4,7 @@ import { ArrowRight, ArrowDown, HardHat, ShieldCheck, Users, Building2 } from 'l
 import HeroMedia from '@/components/HeroMedia';
 import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
-import { home, services, clients } from '@/lib/site';
+import { home, services, clientGroups, homeFeatured } from '@/lib/site';
 import { getProjects } from '@/lib/db';
 import { brand } from '@/lib/brand';
 import { plateSrcSet } from '@/lib/media';
@@ -25,7 +25,10 @@ export const revalidate = 60;
 
 export default async function HomePage() {
   const all = await getProjects();
-  const featured = all.filter(p => p.onHome);
+  // V6 gives the six home-page cards in its own order.
+  const featured = homeFeatured
+    .map(slug => all.find(p => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   return (
     <>
       {/* ══ HERO ═══════════════════════════════════════════ */}
@@ -103,7 +106,7 @@ export default async function HomePage() {
           >
             {[
               { Icon: HardHat,     label: 'One-stop shop',     sub: 'Planning, design and construction' },
-              { Icon: Building2,   label: 'Five offices',      sub: 'Four in South Africa, one in the UK' },
+              { Icon: Building2,   label: 'Four offices',      sub: 'Centurion, Cape Town, Durban and East London' },
               { Icon: Users,       label: 'Seven departments', sub: 'Every one of them trains interns' },
               { Icon: ShieldCheck, label: 'Safety first',      sub: 'Beyond what the law requires' },
             ].map((c, i) => (
@@ -150,8 +153,8 @@ export default async function HomePage() {
           >
             {[
               brand.registrations.cidb ? `CIDB grading ${brand.registrations.cidb}` : '',
-              brand.registrations.bbbee ? `B-BBEE ${brand.registrations.bbbee}` : '',
-              'Offices in South Africa, the United Kingdom and Nigeria',
+              brand.registrations.bbbee ? 'B-BBEE registered' : '',
+              'Offices in Centurion, Cape Town, Durban and East London',
             ]
               .filter(Boolean)
               .map((t, i, all) => (
@@ -381,40 +384,41 @@ export default async function HomePage() {
             </h2>
           </Reveal>
 
-          {/* Logos come from LKMD's own company profile. The name stays
-              underneath each one rather than being replaced by it: several of
-              these marks are wordless or abbreviated, and a visitor should not
-              have to recognise a logo to know who the client is. A client
-              without a logo file simply publishes as a name. */}
+          {/* V6: text only, in two groups, no logos. */}
           <div
             className="client-grid"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 4 }}
           >
-            {clients.map((c, i) => (
-              <Reveal key={c.name} delay={(i % 4) * 70}>
+            {clientGroups.map((g, i) => (
+              <Reveal key={g.heading} delay={i * 90}>
                 <div
                   style={{
-                    background: brand.color.concrete, padding: '26px 24px 22px',
-                    height: '100%', display: 'flex', flexDirection: 'column',
-                    alignItems: 'flex-start', justifyContent: 'space-between', gap: 18,
-                    borderTop: `3px solid ${brand.color.line}`,
+                    background: brand.color.concrete, padding: '32px 32px 30px', height: '100%',
+                    borderTop: `3px solid ${i === 0 ? brand.color.red : brand.color.navy800}`,
                   }}
                 >
-                  {c.logo && (
-                    <div style={{ height: 54, display: 'flex', alignItems: 'center' }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={c.logo}
-                        alt={`${c.name} logo`}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ maxHeight: 54, maxWidth: 190, width: 'auto', height: 'auto', objectFit: 'contain' }}
-                      />
-                    </div>
-                  )}
-                  <span style={{ fontSize: '0.84rem', color: '#2A3B4C', fontWeight: 500, lineHeight: 1.5 }}>
-                    {c.name}
-                  </span>
+                  <h3 style={{ fontSize: '1.08rem', marginBottom: 8 }}>{g.heading}</h3>
+                  <p style={{ fontSize: '0.9rem', color: '#5C6B7A', marginBottom: 18 }}>{g.intro}</p>
+                  <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 10 }}>
+                    {g.names.map(n => (
+                      <li
+                        key={n}
+                        style={{
+                          fontSize: '0.92rem', color: '#2A3B4C', fontWeight: 500,
+                          paddingLeft: 16, position: 'relative',
+                        }}
+                      >
+                        <span
+                          aria-hidden
+                          style={{
+                            position: 'absolute', left: 0, top: '0.62em',
+                            width: 6, height: 6, background: brand.color.red,
+                          }}
+                        />
+                        {n}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </Reveal>
             ))}
@@ -422,8 +426,7 @@ export default async function HomePage() {
         </div>
 
         <style>{`
-          @media (max-width: 1024px) { .client-grid { grid-template-columns: 1fr 1fr !important; } }
-          @media (max-width: 560px)  { .client-grid { grid-template-columns: 1fr !important; } }
+          @media (max-width: 760px) { .client-grid { grid-template-columns: 1fr !important; } }
         `}</style>
       </section>
 

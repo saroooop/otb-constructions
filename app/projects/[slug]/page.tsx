@@ -68,13 +68,18 @@ export default async function ProjectPage(
    */
   const facts = ([
     { k: 'Client',   v: detail?.client ?? '' },
+    { k: 'Implementing agent', v: detail?.implementingAgent ?? '' },
     {
       k: 'Location',
       // The brief's own location line where it is more precise than the town.
       v: detail?.location ?? [project.town, project.province].filter(Boolean).join(', '),
     },
     { k: 'Sector',   v: project.sector },
-    { k: 'Services', v: detail?.services ?? project.service ?? service?.title ?? '' },
+    {
+      // Singular when the brief lists one service, as V6 writes it.
+      k: (detail?.services ?? '').includes('·') ? 'Services' : 'Service',
+      v: detail?.services ?? project.service ?? service?.title ?? '',
+    },
     { k: 'Our role', v: detail?.role ?? '' },
     { k: 'Year(s)',  v: detail?.years ?? '' },
     { k: 'Status',   v: detail?.status ?? '' },
@@ -159,6 +164,11 @@ export default async function ProjectPage(
                   {detail.scope && detail.scope.length > 0 && (
                     <>
                       <p className="eyebrow" style={{ marginBottom: 16 }}>Our scope</p>
+                      {detail.scopeIntro && (
+                        <p style={{ fontSize: '0.95rem', color: '#2A3B4C', marginBottom: 12 }}>
+                          {detail.scopeIntro}
+                        </p>
+                      )}
                       <ul className="proj-scope">
                         {detail.scope.map(item => <li key={item}>{item}</li>)}
                       </ul>

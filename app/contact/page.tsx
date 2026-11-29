@@ -7,7 +7,7 @@ import { brand } from '@/lib/brand';
 export const metadata: Metadata = {
   title: 'Contact Us | LKMD Construction',
   description:
-    'Contact LKMD Construction in South Africa, the United Kingdom or Nigeria to discuss your construction or engineering project.',
+    'Contact LKMD Construction in Centurion, Cape Town, Durban or East London to discuss your construction or engineering project.',
 };
 
 export default function ContactPage() {
@@ -147,19 +147,18 @@ export default function ContactPage() {
           <Reveal>
             <p className="eyebrow" style={{ marginBottom: 22 }}>Our offices</p>
             <h2 className="display-sm" style={{ maxWidth: 560, marginBottom: 44 }}>
-              Two head offices, and four more besides.
+              Four offices across South Africa.
             </h2>
           </Reveal>
 
           <div
             className="office-grid"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4 }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 4 }}
           >
             {brand.addresses.map((a, i) => {
               /*
-               * The map query needs the country, but the UK and Lagos address
-               * lines already end with it — appending blindly gave Google
-               * "United Kingdom, United Kingdom".
+               * The map query needs the country, but an address line may
+               * already end with it, and appending blindly would repeat it.
                */
               const written = a.lines.join(', ');
               const query = encodeURIComponent(
@@ -176,24 +175,16 @@ export default function ContactPage() {
                     }}
                   >
                     <MapPin size={18} strokeWidth={1.9} color={brand.color.red} />
-                    {/*
-                      Every card is titled, so a reader is never left guessing
-                      what an office is. The head offices carry their own
-                      title; the rest are regional offices, which is the term
-                      the industry uses — a local office serves only its own
-                      town, a regional one covers an area, and these cover
-                      areas.
-                    */}
-                    <p
-                      className="eyebrow"
-                      style={{
-                        marginTop: 16, marginBottom: 0, fontSize: '0.72rem',
-                        color: a.role ? undefined : '#8A99A8',
-                      }}
-                    >
-                      {a.role || 'Regional Office'}
-                    </p>
-                    <h3 style={{ fontSize: '1.08rem', margin: '8px 0 12px' }}>
+                    {/* V6 labels only the Corporate Head Office. */}
+                    {a.role && (
+                      <p
+                        className="eyebrow"
+                        style={{ marginTop: 16, marginBottom: 0, fontSize: '0.72rem' }}
+                      >
+                        {a.role}
+                      </p>
+                    )}
+                    <h3 style={{ fontSize: '1.08rem', margin: a.role ? '8px 0 12px' : '16px 0 12px' }}>
                       {a.label}
                     </h3>
                     <address

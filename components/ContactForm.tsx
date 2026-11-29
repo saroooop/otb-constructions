@@ -18,7 +18,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
  */
 const PRESELECT: Record<string, string> = {
   supplier:    'Supplying or subcontracting',
-  development: 'Property development support',
+  development: 'Property development',
   refurb:      'Refurbishment, repairs or maintenance',
   project:     'A new construction project',
 };

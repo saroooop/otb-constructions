@@ -33,12 +33,11 @@ export const brand = {
   name:      'LKMD',
   nameBold:  'CONSTRUCTION',
   full:      'LKMD Construction',
-  legal:     'LKMD Construction',
+  legal:     'LKMD Construction (Pty) Ltd',
   tagline:   '…Innovating Tomorrow, Engineering Today',
   motto:     '…Innovating Tomorrow, Engineering Today',
   strapline: 'Building and civil engineering construction across South Africa',
-  /** Said wherever the UK branch is relevant. SA first, always. */
-  reach:     'South Africa, with offices in Nigeria and the United Kingdom',
+  reach:     'Offices in Centurion, Cape Town, Durban and East London',
 
   /* ── Contact ──────────────────────────────────────────── */
   email:        'info@lkmd.co.za',
@@ -47,34 +46,21 @@ export const brand = {
   // [To be supplied] — the brief says build the field and hide it until filled.
   phone:        '' as string,
   whatsapp:     '' as string,
-  officeHours:  '08:00 to 17:00, Monday to Friday',
+  officeHours:  '8:00 to 17:00 Monday to Fridays',
+  linkedin:     'https://www.linkedin.com/company/lkmd-construction/',
 
   /**
-   * The offices, head offices first.
-   *
-   * LKMD run two head offices — Centurion for Africa and Chelmsford for
-   * Europe — with the remaining South African offices and the Lagos office
-   * under them. `role` carries the head-office title and is empty for the
-   * others, so the pages can label the two without hard-coding which is
-   * which. Every entry has its own `country` because the directions link
-   * builds a map query from it; before Nigeria and the UK branch were
-   * labelled, that query appended "South Africa" to all of them and sent
-   * anyone asking for the Chelmsford office to the wrong continent.
+   * The four offices in Site Map V6, Corporate Head Office first. `role`
+   * labels the head office and is empty for the others. Postcodes appear only
+   * where V6 gives one.
    */
   addresses: [
     {
       id: 'centurion',
       label: 'Centurion',
-      role: 'African Head Office',
+      role: 'Corporate Head Office',
       country: 'South Africa',
-      lines: ['153 Panorama Road', 'Rooihuiskraal Ext 6', 'Centurion, 0157'],
-    },
-    {
-      id: 'united-kingdom',
-      label: 'Chelmsford',
-      role: 'Europe Head Office',
-      country: 'United Kingdom',
-      lines: ['80 Baddow Road', 'Chelmsford, Essex CM2 7PJ', 'United Kingdom'],
+      lines: ['4 Estcourt Avenue', 'Wierdapark', 'Centurion, 0157'],
     },
     {
       id: 'cape-town',
@@ -97,23 +83,16 @@ export const brand = {
       country: 'South Africa',
       lines: ['1–3 Cavendish Road', 'Vincent', 'East London'],
     },
-    {
-      id: 'lagos',
-      label: 'Lagos',
-      role: '',
-      country: 'Nigeria',
-      lines: ['Black Rose 2, Victoria Crest 2', 'Off Orchid Road, Lekki', 'Lagos, Nigeria'],
-    },
   ],
 
   /**
-   * Registrations. Every one is "[To be supplied]" in the brief, and the
-   * brief is explicit that no placeholder text may appear on the live site —
-   * so these render only once they hold a value.
+   * Registrations. CIDB and B-BBEE are as Site Map V6 gives them. The rest
+   * are not in V6, and the brief forbids placeholder text on the live site,
+   * so each renders only once it holds a value.
    */
   registrations: {
-    cidb:      '' as string,
-    bbbee:     '' as string,
+    cidb:      '6CE · 6EB · 6GB PE' as string,
+    bbbee:     'Registered' as string,
     nhbrc:     '' as string,
     companyNo: '' as string,
     vatNo:     '' as string,

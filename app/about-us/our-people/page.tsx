@@ -178,11 +178,11 @@ export default function OurPeoplePage() {
         <div className="container-tight" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <Reveal>
             <h2 className="display-sm" style={{ color: '#fff', marginBottom: 20 }}>
-              Every department trains interns.
+              Every department also trains interns.
             </h2>
             <p className="lede-dark" style={{ maxWidth: 560, margin: '0 auto' }}>
-              Building the next generation of construction professionals is part of
-              how each of our seven departments works, not a separate programme.
+              Every department also trains interns, building the next generation of
+              construction professionals.
             </p>
           </Reveal>
         </div>
@@ -192,7 +192,7 @@ export default function OurPeoplePage() {
         heading="Want to join the team?"
         body="We are always looking for skilled people who put safety and quality first."
         primary={{ label: 'See careers', href: '/careers' }}
-        secondary={undefined}
+        secondary={null}
       />
     </>
   );

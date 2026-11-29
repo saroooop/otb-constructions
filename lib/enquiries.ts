@@ -22,6 +22,8 @@ export type Enquiry = {
   company: string;
   phone: string;
   type: string;
+  /** "Where is the project?" — town or city, optional. */
+  location: string;
   message: string;
 };
 
@@ -63,7 +65,13 @@ async function storeInSupabase(
       company: enquiry.company || null,
       phone: enquiry.phone || null,
       type: enquiry.type || null,
-      message: enquiry.message,
+      // Stored in the message rather than a new column, so the insert keeps
+      // working against the existing enquiries table without a migration.
+      message: enquiry.location
+        ? `Project location: ${enquiry.location}
+
+${enquiry.message}`
+        : enquiry.message,
       user_agent: meta.userAgent,
       ip_hash: meta.ipHash,
     }),
@@ -97,6 +105,7 @@ async function sendEmail(enquiry: Enquiry): Promise<boolean> {
         `Email:   ${enquiry.email}`,
         `Phone:   ${enquiry.phone || '—'}`,
         `Type:    ${enquiry.type || '—'}`,
+        `Project: ${enquiry.location || '—'}`,
         '',
         enquiry.message,
       ].join('\n'),

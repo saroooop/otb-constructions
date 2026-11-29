@@ -11,7 +11,7 @@ import { plateSrcSet } from '@/lib/media';
 export const metadata: Metadata = {
   title: 'Construction & Engineering Services | LKMD Construction',
   description:
-    'Building construction, civil and structural engineering, refurbishment and maintenance, construction management, design & construct and property development support from LKMD Construction.',
+    'Building construction, civil infrastructure, refurbishment and maintenance, construction management, design & construct and property development from LKMD Construction.',
 };
 
 export default function ServicesPage() {
@@ -90,7 +90,7 @@ export default function ServicesPage() {
                   <span className="tile-body">
                     <span className="tile-rule" style={{ display: 'block' }} />
                     <span className="tile-title" style={{ display: 'block' }}>{s.title}</span>
-                    <span className="tile-sub" style={{ display: 'block' }}>{s.short}</span>
+                    <span className="tile-sub" style={{ display: 'block' }}>{s.card}</span>
                   </span>
                 </Link>
               </Reveal>

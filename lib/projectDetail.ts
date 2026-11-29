@@ -26,6 +26,8 @@
 export type ProjectDetail = {
   /** Commissioning client, as LKMD name them. */
   client?: string;
+  /** Implementing agent, where the brief names one. */
+  implementingAgent?: string;
   /**
    * Location as the brief writes it, where that is more precise than the town
    * the project is titled by — "Observatory, Johannesburg, Gauteng" against a
@@ -50,26 +52,16 @@ export type ProjectDetail = {
   status?: string;
   /** One or two paragraphs on the project. Each string is a paragraph. */
   about?: string[];
+  /** A line introducing the scope list, where the brief gives one. */
+  scopeIntro?: string;
   /** The scope of works, as a list. */
   scope?: string[];
   /** What was handed over. */
   outcome?: string;
 };
 
+/** All seven write-ups from Site Map V6, published as written. */
 export const projectDetail: Record<string, ProjectDetail> = {
-  /*
-   * Athlone Girls High School — from Website Content & Site Map V6, supplied
-   * 28 November 2026. V6 corrects the earlier summary line: the work was a
-   * refurbishment of the existing school AND new facilities, not a new-build
-   * school. That matters because the photographs show an established heritage
-   * campus with mature trees, which the old "built Athlone Girls High School"
-   * line sat awkwardly against.
-   *
-   * The role line is also new and is the answer to a question this site had
-   * open: the public SAPS award record for Ennerdale names Temi Construction
-   * as main contractor, and LKMD's own copy here says they executed the works
-   * on Temi's behalf. The two are consistent.
-   */
   'athlone-girls-high-school-johannesburg': {
     client: 'Gauteng Department of Infrastructure Development',
     location: 'Observatory, Johannesburg, Gauteng',
@@ -78,10 +70,7 @@ export const projectDetail: Record<string, ProjectDetail> = {
     years: '2023–2024',
     status: 'Completed',
     about: [
-      'Athlone Girls High School is a public secondary school in Observatory, '
-      + 'Johannesburg. The project, carried out for the Gauteng Department of '
-      + 'Infrastructure Development, upgraded the school’s existing buildings '
-      + 'and added new facilities for learners and staff.',
+      'Athlone Girls High School is a public secondary school in Observatory, Johannesburg. The project, carried out for the Gauteng Department of Infrastructure Development, upgraded the school’s existing buildings and added new facilities for learners and staff.',
     ],
     scope: [
       'Refurbishment of the existing school buildings',
@@ -93,6 +82,125 @@ export const projectDetail: Record<string, ProjectDetail> = {
       'Sports facilities',
     ],
     outcome: 'A fully functioning school was handed over in 2024.',
+  },
+  'five-inner-city-hostels-refurbishment-johannesburg': {
+    client: 'Gauteng Department of Human Settlements',
+    location: 'Johannesburg inner city, Gauteng',
+    services: 'Refurbishment, Renovation & Maintenance · Civil Infrastructure Services',
+    role: 'Executing the works on behalf of Temi Construction',
+    years: '2024 to date',
+    status: 'In progress',
+    about: [
+      'The Gauteng Department of Human Settlements is refurbishing five of its inner-city hostels in Johannesburg: George Goch, MBA, Murray & Roberts, Jeppe and Denver. The project restores the buildings and the services around them, so residents have safe, working homes.',
+    ],
+    scopeIntro: 'The same scope of work applies at all five hostels:',
+    scope: [
+      'Structural repairs',
+      'Roofing and waterproofing',
+      'Plumbing and electrical installations',
+      'Ablutions and kitchens',
+      'Windows and doors',
+      'Tiling, flooring and painting',
+      'Fire safety',
+      'Water, sewer and electrical reticulation',
+      'Road works, paving and other external works',
+    ],
+    outcome: 'Work is under way at all five hostels, with local labour from the surrounding communities.',
+  },
+  'saps-ennerdale-police-station-ennerdale': {
+    client: 'South African Police Service',
+    location: 'Ennerdale, Gauteng',
+    services: 'Building Construction',
+    role: 'Executing the works on behalf of Temi Construction',
+    years: '2024 to date',
+    status: 'In progress',
+    about: [
+      'The South African Police Service needs a new police station to serve the Ennerdale community, south of Johannesburg. The project delivers the complete station on a new site.',
+    ],
+    scope: [
+      'Construction of the entire police station',
+      'All external works',
+    ],
+    outcome: 'Construction is under way.',
+  },
+  'wk-du-plessis-primary-school-springs': {
+    client: 'Gauteng Department of Infrastructure Development',
+    location: 'Springs, Gauteng',
+    services: 'Building Construction',
+    role: 'Executed the works on behalf of Temi Construction',
+    years: '2025',
+    status: 'Completed',
+    about: [
+      'WK du Plessis Primary School is a new public primary school in Springs, Ekurhuleni. The project delivered the entire school, from classrooms to sports fields.',
+    ],
+    scope: [
+      'Classrooms',
+      'Administration block',
+      'School hall',
+      'Media centre and laboratories',
+      'Toilet facilities',
+      'Sports fields',
+      'Parking and fencing',
+    ],
+    outcome: 'The completed school was handed over in 2025.',
+  },
+  'new-montic-factory-primary-school-katlehong': {
+    client: 'Gauteng Department of Education',
+    implementingAgent: 'Development Bank of Southern Africa (DBSA)',
+    location: 'Katlehong, Gauteng',
+    services: 'Building Construction',
+    role: 'Executing the works on behalf of A&P Civils',
+    years: '2025 to date',
+    status: 'In progress',
+    about: [
+      'New Montic Factory Primary School is a new public primary school in Katlehong, Ekurhuleni, built for the Gauteng Department of Education. The Development Bank of Southern Africa is the implementing agent.',
+    ],
+    scope: [
+      'Classrooms',
+      'Administration block',
+      'School hall',
+      'Media centre and laboratories',
+      'Toilet facilities',
+      'Sports fields',
+      'Parking and fencing',
+    ],
+    outcome: 'Construction is under way.',
+  },
+  'veritas-warehouse-nelspruit': {
+    client: 'Veritas Engineering',
+    location: 'Nelspruit, Mpumalanga',
+    services: 'Building Construction · Civil Infrastructure Services',
+    role: 'Main contractor',
+    years: '2025 to date',
+    status: 'In progress',
+    about: [
+      'Veritas Engineering needs a new warehouse in Nelspruit. As main contractor, LKMD is delivering the complete facility, from the building to the roads and services around it.',
+    ],
+    scope: [
+      'Steel structure and cladding',
+      'Offices',
+      'Toilets and wet services',
+      'Loading bays',
+      'Surfaced yard and road works',
+      'Drainage and civil works',
+      'Fencing',
+    ],
+    outcome: 'Construction is under way, with local labour and local suppliers from the Nelspruit area.',
+  },
+  'mega-city-housing-randfontein': {
+    client: 'Gauteng Department of Human Settlements',
+    location: 'Randfontein, Gauteng',
+    services: 'Building Construction',
+    role: 'Executing the works on behalf of Vumah Management Group',
+    years: '2026 to date',
+    status: 'In progress',
+    about: [
+      'Mega City is a Gauteng Department of Human Settlements housing project in Randfontein, on the West Rand. It provides RDP houses for qualifying families.',
+    ],
+    scope: [
+      'Construction of RDP houses',
+    ],
+    outcome: 'Construction is under way, with local labour from the surrounding communities.',
   },
 };
 

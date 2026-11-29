@@ -32,10 +32,12 @@ export default async function ServicePage(
   if (!service) notFound();
 
   const all = await getProjects();
-  // Prefer what the database says this service is tagged with; fall back to
-  // the launch list so a fresh install still shows related work.
-  const tagged = all.filter(p => p.serviceSlug === service.slug);
-  const related = tagged.length ? tagged : all.filter(p => service.relatedProjects.includes(p.slug));
+  // V6 names the related projects for each service explicitly, and a project
+  // can sit under more than one service, so the list is the source of truth.
+  // Order follows the brief. A service with no list shows no section.
+  const related = service.relatedProjects
+    .map(slug => all.find(p => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <>
@@ -128,7 +130,15 @@ export default async function ServicePage(
 
                   {si === service.sections.length - 1 && service.note && (
                     <Reveal>
-                      <p className="rule-left" style={{ marginTop: 40, maxWidth: 620 }}>
+                      {service.noteHeading && (
+                        <h3 style={{ fontSize: '1.1rem', marginTop: 44, marginBottom: 14 }}>
+                          {service.noteHeading}
+                        </h3>
+                      )}
+                      <p
+                        className="rule-left"
+                        style={{ marginTop: service.noteHeading ? 0 : 40, maxWidth: 620 }}
+                      >
                         {service.note}
                       </p>
                     </Reveal>
@@ -238,7 +248,16 @@ export default async function ServicePage(
         </section>
       )}
 
-      <CtaBand />
+      {service.cta ? (
+        <CtaBand
+          heading={service.cta.heading}
+          body={service.cta.body}
+          primary={{ label: service.cta.button, href: service.cta.href }}
+          secondary={null}
+        />
+      ) : (
+        <CtaBand />
+      )}
     </>
   );
 }

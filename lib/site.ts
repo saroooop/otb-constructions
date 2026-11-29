@@ -28,11 +28,11 @@ export const mainNav = [
     children: [
       { label: 'All Services',                        href: '/services' },
       { label: 'Building Construction',               href: '/services/building-construction' },
-      { label: 'Civil & Structural Engineering',      href: '/services/civil-structural-engineering' },
+      { label: 'Civil Infrastructure Services',       href: '/services/civil-infrastructure-services' },
       { label: 'Refurbishment, Renovation & Maintenance', href: '/services/refurbishment-renovation-maintenance' },
       { label: 'Construction Management',             href: '/services/construction-management' },
       { label: 'Design & Construct',                  href: '/services/design-and-construct' },
-      { label: 'Property Development Support',        href: '/services/property-development-support' },
+      { label: 'Property Development',                href: '/services/property-development' },
       { label: 'Mining Infrastructure',               href: '/mining' },
     ],
   },
@@ -58,7 +58,7 @@ export const home = {
     'LKMD Construction plans, designs and builds schools, housing, public buildings, industrial facilities and civil infrastructure for clients across South Africa.',
   heroHeadline: 'Quality building and civil engineering, delivered on time and within budget',
   heroBody:
-    'LKMD Construction is a multi-disciplinary construction company. We plan, design and build for government, commercial, industrial and residential clients across South Africa, from our African head office in Centurion and offices in Cape Town, Durban and East London, with further offices in the United Kingdom and Nigeria.',
+    'LKMD Construction is a multi-disciplinary construction company. We plan, design and build for government, commercial, industrial and residential clients across South Africa, from offices in Centurion, Cape Town, Durban and East London.',
   introHeading: 'A one-stop shop for planning, design and construction',
   introBody:
     'Our range of skills means one company can take your project from early planning and design through to construction and handover. Clients get strong technical competence, local knowledge and a team that stays responsive from start to finish.',
@@ -75,18 +75,30 @@ export const home = {
   },
 };
 
-/** Clients. Logo files are still to come; names publish now. */
-/** The seven clients, each with the logo lifted from LKMD's own company
- *  profile. `logo` is optional on purpose: a client without a logo file still
- *  publishes as a name, so the grid never shows a gap or a broken image. */
-export const clients: { name: string; logo?: string }[] = [
-  { name: 'Coega Development Corporation',                     logo: '/clients/coega.png' },
-  { name: 'Development Bank of Southern Africa',               logo: '/clients/dbsa.png' },
-  { name: 'Eastern Cape Development Corporation',              logo: '/clients/ecdc.png' },
-  { name: 'Independent Development Trust',                     logo: '/clients/idt.png' },
-  { name: 'KwaZulu-Natal Department of Health',                logo: '/clients/kzn-health.png' },
-  { name: 'PURCO SA (Purchasing Consortium Southern Africa)',  logo: '/clients/purco.png' },
-  { name: 'The Mvula Trust',                                   logo: '/clients/mvula-trust.png' },
+/** Our clients, as V6 writes them: text only, in two groups, no logos. */
+export const clientGroups = [
+  {
+    heading: 'Clients we have delivered for',
+    intro: 'Our construction work has been delivered for clients including:',
+    names: [
+      'Department of Infrastructure Development',
+      'Development Bank of Southern Africa',
+      'Department of Education',
+      'Department of Human Settlements',
+      'PURCO SA',
+      'Veritas Engineering',
+    ],
+  },
+  {
+    heading: 'A reliable partner to main contractors',
+    intro: 'We have carried out works on behalf of main contractors including:',
+    names: [
+      'Temi Construction',
+      'Zaeng Consulting & Construction Engineering',
+      'A&P Civils',
+      'Vumah Management Group',
+    ],
+  },
 ];
 
 export const clientTypes = [
@@ -102,6 +114,10 @@ export type Service = {
   slug: string;
   title: string;
   short: string;
+  /** Card text on the Services overview, which V6 words differently from the Home page. */
+  card: string;
+  /** A service-specific closing call to action, used instead of the standard band. */
+  cta?: { heading: string; body: string; button: string; href: string };
   image: string;
   pageTitle: string;
   description: string;
@@ -113,6 +129,8 @@ export type Service = {
   video?: string;
   poster?: string;
   note?: string;
+  /** The heading V6 gives the note. */
+  noteHeading?: string;
   /** Extra photographs for this discipline. Optional: a service without a
    *  gallery simply does not render the strip, so adding one later is a data
    *  change and not a template change. */
@@ -123,6 +141,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'building-construction',
+    card: 'Housing, schools, hospitals, offices, retail, factories and public buildings.',
     title: 'Building Construction',
     short: 'Housing, schools, hospitals, offices, retail, factories and public buildings, from new builds to major extensions.',
     image: '/lkmd/site-team.jpg',
@@ -162,20 +181,21 @@ export const services: Service[] = [
     relatedProjects: [
       'athlone-girls-high-school-johannesburg',
       'saps-ennerdale-police-station-ennerdale',
-      'wk-duplesis-primary-school-boksburg',
-      'new-montic-factory-primary-school-boksburg',
+      'wk-du-plessis-primary-school-springs',
+      'new-montic-factory-primary-school-katlehong',
       'veritas-warehouse-nelspruit',
-      'westonaria-borwa-westonaria',
+      'mega-city-housing-randfontein',
     ],
   },
   {
-    slug: 'civil-structural-engineering',
-    title: 'Civil & Structural Engineering',
+    slug: 'civil-infrastructure-services',
+    card: 'Roads, highways, new routes and repairs, with detailed designs, reports and calculations.',
+    title: 'Civil Infrastructure Services',
     short: 'Roads, new routes and infrastructure, backed by in-house designs, engineering reports and calculations.',
     image: '/lkmd/tower.jpg',
-    pageTitle: 'Civil & Structural Engineering | LKMD Construction',
+    pageTitle: 'Civil Infrastructure Services | LKMD Construction',
     description:
-      'Roads, highways, new routes and infrastructure projects, plus engineering designs, reports and calculations, from LKMD Construction.',
+      'Civil infrastructure services from LKMD Construction: roads, highways, new routes and infrastructure projects, backed by engineering designs, reports and calculations.',
     heading: 'Infrastructure built on sound engineering',
     intro:
       'Our engineers work across a wide range of disciplines on infrastructure and building projects for public and private clients. As a specialist engineering and construction company, we can manage all of a client’s engineering requirements.',
@@ -193,15 +213,20 @@ export const services: Service[] = [
     ],
     note:
       'We provide detailed designs, engineering reports and technical calculations for construction works, so every project is properly planned before it starts and expertly managed as it is built.',
+    noteHeading: 'Engineering support',
     gallery: [
       { src: '/lkmd/engineer-span.jpg', alt: 'An LKMD engineer on site beside a bridge span' },
       { src: '/lkmd/road-surfacing.jpg', alt: 'A road crew laying and levelling asphalt behind the paver' },
       { src: '/lkmd/roadworks-verge.jpg', alt: 'Roadworks and verge reinstatement on a rural route' },
     ],
-    relatedProjects: [],
+    relatedProjects: [
+      'five-inner-city-hostels-refurbishment-johannesburg',
+      'veritas-warehouse-nelspruit',
+    ],
   },
   {
     slug: 'refurbishment-renovation-maintenance',
+    card: 'Repairs, redecoration, renovations, full refurbishments and maintenance contracts.',
     title: 'Refurbishment, Renovation & Maintenance',
     short: 'From minor repairs and redecoration to full refurbishments and planned maintenance contracts.',
     image: '/lkmd/refurb-interior.jpg',
@@ -225,10 +250,15 @@ export const services: Service[] = [
     ],
     note:
       'We offer a one-stop solution, from minor repairs to major engineering works. Clients deal with one team, however large or small the job.',
-    relatedProjects: ['five-inner-city-hostels-refurbishment-johannesburg'],
+    noteHeading: 'One team for every job',
+    relatedProjects: [
+      'athlone-girls-high-school-johannesburg',
+      'five-inner-city-hostels-refurbishment-johannesburg',
+    ],
   },
   {
     slug: 'construction-management',
+    card: 'Pre-construction planning, construction monitoring, site management and project management.',
     title: 'Construction Management',
     short: 'Pre-construction planning, site management, construction monitoring and full project management.',
     image: '/lkmd/engineer-white.jpg',
@@ -253,10 +283,12 @@ export const services: Service[] = [
     ],
     note:
       'Our Quality Control and Safety, Health & Environment departments support every project we manage, so standards are checked and kept from the first day on site to handover.',
+    noteHeading: 'Quality and safety built in',
     relatedProjects: [],
   },
   {
     slug: 'design-and-construct',
+    card: 'Design management and construction delivered by one team.',
     title: 'Design & Construct',
     short: 'One team managing design and construction, from the first drawings to handover.',
     image: '/lkmd/crane-sunset.jpg',
@@ -282,11 +314,12 @@ export const services: Service[] = [
     relatedProjects: [],
   },
   {
-    slug: 'property-development-support',
-    title: 'Property Development Support',
+    slug: 'property-development',
+    card: 'Residential and commercial developments managed from inception to completion.',
+    title: 'Property Development',
     short: 'Support for residential and commercial developers, from inception to completion.',
     image: '/lkmd/development-mixeduse.jpg',
-    pageTitle: 'Property Development Support | LKMD Construction',
+    pageTitle: 'Property Development | LKMD Construction',
     description:
       'Consulting, engineering and construction support for residential and commercial property developments, from inception to completion.',
     heading: 'Support for your development, from inception to completion',
@@ -312,6 +345,12 @@ export const services: Service[] = [
         ],
       },
     ],
+    cta: {
+      heading: 'Planning a development?',
+      body: 'Tell us about the site, what you want to build and where you are in the process.',
+      button: 'Discuss your development',
+      href: '/contact?enquiry=development',
+    },
     relatedProjects: [],
   },
 ];
@@ -330,19 +369,27 @@ export type Project = {
   town: string;
   province: string;
   sector: string;
+  /** The first service V6 lists for the project; the page links to it. */
   service: string;
   serviceSlug: string;
+  /** Every service V6 lists for the project, for filters and related lists. */
+  serviceSlugs: string[];
   onHome: boolean;
   summary: string;
   image: string;
 };
 
+const B = 'building-construction';
+const C = 'civil-infrastructure-services';
+const R = 'refurbishment-renovation-maintenance';
+
+/** The seven projects in V6, in V6's order. */
 export const projects: Project[] = [
   {
     slug: 'athlone-girls-high-school-johannesburg',
     title: 'Athlone Girls High School', town: 'Johannesburg', province: 'Gauteng',
-    sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
-    onHome: true,
+    sector: 'Education', service: 'Building Construction', serviceSlug: B,
+    serviceSlugs: [B, R], onHome: true,
     summary: 'LKMD Construction refurbished existing buildings and built new facilities '
       + 'at Athlone Girls High School in Johannesburg, Gauteng.',
     image: '/lkmd/concrete.jpg',
@@ -351,58 +398,72 @@ export const projects: Project[] = [
     slug: 'five-inner-city-hostels-refurbishment-johannesburg',
     title: 'Five Inner City Hostels Refurbishment', town: 'Johannesburg', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Refurbishment, Renovation & Maintenance',
-    serviceSlug: 'refurbishment-renovation-maintenance', onHome: true,
-    summary: 'LKMD Construction refurbished five inner-city hostels in Johannesburg, Gauteng.',
+    serviceSlug: R, serviceSlugs: [R, C], onHome: true,
+    summary: 'LKMD Construction is refurbishing five inner-city hostels in Johannesburg '
+      + 'for the Gauteng Department of Human Settlements.',
     image: '/lkmd/highrise.jpg',
   },
   {
     slug: 'saps-ennerdale-police-station-ennerdale',
     title: 'SAPS Ennerdale Police Station', town: 'Ennerdale', province: 'Gauteng',
     sector: 'Government & Public Buildings', service: 'Building Construction',
-    serviceSlug: 'building-construction', onHome: true,
-    summary: 'LKMD Construction built the South African Police Service station in Ennerdale, Gauteng.',
+    serviceSlug: B, serviceSlugs: [B], onHome: true,
+    summary: 'LKMD Construction is building a new police station for the South African '
+      + 'Police Service in Ennerdale, Gauteng.',
     image: '/lkmd/skybridge.jpg',
   },
   {
-    slug: 'wk-duplesis-primary-school-boksburg',
-    title: 'WK Duplesis Primary School', town: 'Boksburg', province: 'Gauteng',
-    sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
-    onHome: true,
-    summary: 'LKMD Construction built WK Duplesis Primary School in Boksburg, Gauteng.',
+    slug: 'wk-du-plessis-primary-school-springs',
+    title: 'WK du Plessis Primary School', town: 'Springs', province: 'Gauteng',
+    sector: 'Education', service: 'Building Construction', serviceSlug: B,
+    serviceSlugs: [B], onHome: true,
+    summary: 'LKMD Construction built WK du Plessis Primary School, a new school in Springs, Gauteng.',
     image: '/lkmd/site-team.jpg',
   },
   {
-    slug: 'new-montic-factory-primary-school-boksburg',
-    title: 'New Montic Factory Primary School', town: 'Boksburg', province: 'Gauteng',
-    sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
-    onHome: false,
-    summary: 'LKMD Construction built New Montic Factory Primary School in Boksburg, Gauteng.',
+    slug: 'new-montic-factory-primary-school-katlehong',
+    title: 'New Montic Factory Primary School', town: 'Katlehong', province: 'Gauteng',
+    sector: 'Education', service: 'Building Construction', serviceSlug: B,
+    serviceSlugs: [B], onHome: false,
+    summary: 'LKMD Construction is building New Montic Factory Primary School, a new school '
+      + 'in Katlehong, Gauteng.',
     image: '/lkmd/engineers-laptop.jpg',
   },
   {
     slug: 'veritas-warehouse-nelspruit',
     title: 'Veritas Warehouse', town: 'Nelspruit', province: 'Mpumalanga',
     sector: 'Industrial & Commercial', service: 'Building Construction',
-    serviceSlug: 'building-construction', onHome: true,
-    summary: 'LKMD Construction built the Veritas warehouse in Nelspruit, Mpumalanga.',
+    serviceSlug: B, serviceSlugs: [B, C], onHome: true,
+    summary: 'LKMD Construction is building a new warehouse for Veritas Engineering in '
+      + 'Nelspruit, Mpumalanga.',
     image: '/lkmd/tower.jpg',
   },
   {
-    slug: 'westonaria-borwa-westonaria',
-    title: 'Westonaria Borwa', town: 'Westonaria', province: 'Gauteng',
+    slug: 'mega-city-housing-randfontein',
+    title: 'Mega City Housing', town: 'Randfontein', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Building Construction',
-    serviceSlug: 'building-construction', onHome: true,
-    summary: 'LKMD Construction is carrying out the earthworks, platform and foundations '
-      + 'for the Westonaria Borwa housing development in Westonaria, Gauteng.',
+    serviceSlug: B, serviceSlugs: [B], onHome: true,
+    summary: 'LKMD Construction is building RDP houses for the Mega City housing project '
+      + 'in Randfontein, Gauteng.',
     image: '/lkmd/crane-sunset.jpg',
   },
+];
+
+/** The six Home page cards, in the order V6 lists them. */
+export const homeFeatured = [
+  'athlone-girls-high-school-johannesburg',
+  'five-inner-city-hostels-refurbishment-johannesburg',
+  'saps-ennerdale-police-station-ennerdale',
+  'veritas-warehouse-nelspruit',
+  'mega-city-housing-randfontein',
+  'wk-du-plessis-primary-school-springs',
 ];
 
 /* ── Enquiry form ─────────────────────────────────────────── */
 export const enquiryTypes = [
   'A new construction project',
   'Refurbishment, repairs or maintenance',
-  'Property development support',
+  'Property development',
   'Supplying or subcontracting',
   'Something else',
 ];

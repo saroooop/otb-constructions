@@ -59,6 +59,7 @@ function rowToProject(r: Row): Project {
     sector: r.sector ?? '',
     service: '',               // resolved from serviceSlug where it is shown
     serviceSlug: r.service_slug ?? '',
+    serviceSlugs: r.service_slug ? [r.service_slug] : [],
     onHome: r.on_home,
     summary: r.summary,
     image: r.hero_image || '/lkmd/concrete.jpg',

@@ -3,8 +3,7 @@
 /* ═══════════════════════════════════════════════════════════
    LKMD CONSTRUCTION — design system
 
-   WBHO's full-bleed photography and signal red, crossed with the
-   restraint of a UK tier-one contractor: hairline rules, square
+   Full-bleed photography and brand red, with restraint: hairline rules, square
    corners, editorial type, motion you only notice when it stops.
    Colour tokens mirror lib/brand.ts — change the two together.
    ═══════════════════════════════════════════════════════════ */
@@ -66,7 +65,7 @@ img { display: block; max-width: 100%; }
 .hairline        { height: 1px; background: var(--line); border: 0; }
 .hairline-dark   { height: 1px; background: rgba(255, 255, 255, 0.12); border: 0; }
 
-/* ── Eyebrow: WBHO's section marker reduced to a red tick ── */
+/* ── Eyebrow: a section marker reduced to a red tick ─────── */
 .eyebrow {
   display: inline-flex; align-items: center; gap: 12px;
   font-family: var(--font-sans), system-ui, sans-serif;
@@ -81,7 +80,7 @@ img { display: block; max-width: 100%; }
 .eyebrow-light { color: #fff; }
 .eyebrow-light::before { background: var(--red-soft); }
 
-/* ── The WBHO left-rule intro paragraph ─────────────────── */
+/* ── The left-rule intro paragraph ─────────────────────── */
 .rule-left {
   border-left: 3px solid var(--navy-700);
   padding-left: 22px;
@@ -134,8 +133,8 @@ img { display: block; max-width: 100%; }
 .btn-light         { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.38); }
 .btn-light:hover   { background: #fff; color: var(--ink); border-color: #fff; }
 
-/* ── Image tile — WBHO's "What we do" grid, with a UK
-      tier-one hover: desaturated at rest, colour on approach ─ */
+/* ── Image tile — the "What we do" grid, with a
+      hover: desaturated at rest, colour on approach ─ */
 .tile {
   position: relative; display: block; overflow: hidden;
   aspect-ratio: 4 / 3; background: var(--navy-900);

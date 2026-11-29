@@ -158,7 +158,7 @@ export default function LkmdCaresPage() {
         heading="Are you a local supplier or subcontractor?"
         body="Tell us about your business, your trade and the areas you work in."
         primary={{ label: 'Contact us', href: '/contact?enquiry=supplier' }}
-        secondary={undefined}
+        secondary={null}
         image="/lkmd/community-workshop.jpg"
       />
     </>

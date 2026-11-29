@@ -22,7 +22,8 @@ export default function CtaBand({
   heading?: string;
   body?: string;
   primary?: { label: string; href: string };
-  secondary?: { label: string; href: string };
+  /** `null` hides the second button; leaving it out shows the standard one. */
+  secondary?: { label: string; href: string } | null;
   /** Optional photograph behind the band, held well back. */
   image?: string;
 }) {

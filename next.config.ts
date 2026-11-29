@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
       // the Namibian mining research is real and is linked from the footer.
       { source: '/sectors',          destination: '/services',                   permanent: true },
       { source: '/insights',         destination: '/',                           permanent: true },
+      // Addresses the site used before it was aligned to Site Map V6.
+      { source: '/services/civil-structural-engineering',  destination: '/services/civil-infrastructure-services', permanent: true },
+      { source: '/services/property-development-support',  destination: '/services/property-development',         permanent: true },
+      { source: '/projects/wk-duplesis-primary-school-boksburg',        destination: '/projects/wk-du-plessis-primary-school-springs',        permanent: true },
+      { source: '/projects/new-montic-factory-primary-school-boksburg', destination: '/projects/new-montic-factory-primary-school-katlehong', permanent: true },
+      { source: '/projects/westonaria-borwa-westonaria',                destination: '/projects/mega-city-housing-randfontein',               permanent: true },
     ];
   },
 };

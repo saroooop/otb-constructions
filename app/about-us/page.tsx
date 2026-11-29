@@ -27,7 +27,7 @@ const more = [
   { title: 'LKMD Cares',      body: 'Our work with communities and for the environment.', href: '/about-us/lkmd-cares' },
 ];
 
-/** Registrations publish only once a value exists — the brief forbids placeholders. */
+/** V6 lists CIDB and B-BBEE. NHBRC is not in V6 and shows only if it is ever filled in. */
 const registrations = [
   { label: 'CIDB',  value: brand.registrations.cidb },
   { label: 'B-BBEE', value: brand.registrations.bbbee },
@@ -78,8 +78,8 @@ export default function AboutUsPage() {
               <p className="lede" style={{ marginBottom: 30 }}>
                 Our projects include schools, a police station, housing, the
                 refurbishment of inner-city hostels and an industrial warehouse, in
-                Gauteng and Mpumalanga. We have offices in Centurion, Cape Town,
-                Durban and East London.
+                Gauteng and Mpumalanga. Our corporate head office is in Centurion,
+                and we have offices in Cape Town, Durban and East London.
               </p>
               <Link href="/services" className="btn btn-outline">
                 Explore our services
@@ -228,7 +228,7 @@ export default function AboutUsPage() {
 
           {registrations.length > 0 && (
             <Reveal>
-              <p className="eyebrow" style={{ marginBottom: 22 }}>Registrations and memberships</p>
+              <p className="eyebrow" style={{ marginBottom: 22 }}>Registrations</p>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 {registrations.map(r => (
                   <span
@@ -238,7 +238,7 @@ export default function AboutUsPage() {
                       background: '#fff', border: '1px solid var(--line)', color: '#44576A',
                     }}
                   >
-                    <strong style={{ color: 'var(--ink)' }}>{r.label}</strong> {r.value}
+                    <strong style={{ color: 'var(--ink)' }}>{r.label}:</strong> {r.value}
                   </span>
                 ))}
               </div>
@@ -291,7 +291,7 @@ export default function AboutUsPage() {
         heading="Have a project in mind?"
         body="Tell us what you are planning and we will arrange a first discussion."
         primary={{ label: 'Start a project', href: '/contact' }}
-        secondary={undefined}
+        secondary={null}
       />
     </>
   );

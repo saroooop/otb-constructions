@@ -23,10 +23,13 @@ const quickLinks = [
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  // V6: "CIDB 6CE · 6EB · 6GB PE · B-BBEE registered". The company and VAT
+  // numbers are not in V6 and appear only if they are ever filled in.
   const registrationBits = [
+    brand.registrations.cidb && `CIDB ${brand.registrations.cidb}`,
+    brand.registrations.bbbee && 'B-BBEE registered',
     brand.registrations.companyNo && `Company registration ${brand.registrations.companyNo}`,
     brand.registrations.vatNo && `VAT ${brand.registrations.vatNo}`,
-    brand.registrations.cidb && `CIDB grading ${brand.registrations.cidb}`,
   ].filter(Boolean) as string[];
 
   return (
@@ -73,9 +76,18 @@ export default function Footer() {
             }}
           >
             {brand.strapline}. {brand.tagline}
-            <br />
-            <span style={{ color: '#6E8399' }}>With offices in Nigeria and the United Kingdom.</span>
           </p>
+          <a
+            href={brand.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 18,
+              fontSize: '0.85rem', color: '#8198AE', textDecoration: 'none',
+            }}
+          >
+            Follow us: LinkedIn →
+          </a>
         </div>
 
         <div>
@@ -112,71 +124,24 @@ export default function Footer() {
             Our offices
           </p>
 
-          {/*
-            The two head offices are named as such, the rest run as a plain
-            list. A flat row of six gave no clue which of them is the one to
-            write to, and the contact page makes the distinction — the footer
-            should not contradict it.
-          */}
+          {/* V6: Centurion (Corporate Head Office) · Cape Town · Durban ·
+              East London, each linking to its office on the Contact page. */}
           <div style={{ marginBottom: 18 }}>
-            {brand.addresses.filter(a => a.role).map(a => (
+            {brand.addresses.map(a => (
               <Link
                 key={a.id}
                 href={`/contact#${a.id}`}
                 prefetch={false}
                 style={{
-                  display: 'block', fontSize: '0.85rem', color: '#8198AE',
-                  textDecoration: 'none', marginBottom: 12,
+                  display: 'flex', alignItems: 'center', gap: 6,
+                  fontSize: '0.85rem', color: '#8198AE',
+                  textDecoration: 'none', marginBottom: 10,
                 }}
               >
-                <span
-                  style={{
-                    display: 'block', fontSize: '0.75rem', fontWeight: 700,
-                    textTransform: 'uppercase', letterSpacing: '0.12em',
-                    color: '#6E8399', marginBottom: 3,
-                  }}
-                >
-                  {a.role}
-                </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <MapPin size={13} strokeWidth={1.9} style={{ flexShrink: 0 }} />
-                  {a.label}, {a.country}
-                </span>
+                <MapPin size={13} strokeWidth={1.9} style={{ flexShrink: 0 }} />
+                {a.label}{a.role ? ` (${a.role})` : ''}
               </Link>
             ))}
-
-            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #22344A' }}>
-              <span
-                style={{
-                  display: 'block', fontSize: '0.75rem', fontWeight: 700,
-                  textTransform: 'uppercase', letterSpacing: '0.12em',
-                  color: '#6E8399', marginBottom: 6,
-                }}
-              >
-                Regional Offices
-              </span>
-            </div>
-            <div
-              style={{
-                display: 'flex', flexWrap: 'wrap', gap: '0 18px',
-              }}
-            >
-              {brand.addresses.filter(a => !a.role).map(a => (
-                <Link
-                  key={a.id}
-                  href={`/contact#${a.id}`}
-                  prefetch={false}
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 6,
-                    fontSize: '0.85rem', color: '#8198AE',
-                    textDecoration: 'none', marginBottom: 10,
-                  }}
-                >
-                  <MapPin size={13} strokeWidth={1.9} />
-                  {a.label}, {a.country}
-                </Link>
-              ))}
-            </div>
           </div>
 
           <a
@@ -209,7 +174,7 @@ export default function Footer() {
       {/* ── Registration line, hidden until supplied ──────── */}
       {registrationBits.length > 0 && (
         <div className="container" style={{ padding: '0 40px 20px' }}>
-          <p style={{ fontSize: '0.78rem', color: '#60788E' }}>
+          <p style={{ fontSize: '0.78rem', color: '#8198AE' }}>
             {registrationBits.join(' · ')}
           </p>
         </div>

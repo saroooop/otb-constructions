@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { deliver, hashIp, clientIp, type Enquiry } from '@/lib/enquiries';
+import { formMessages } from '@/lib/site';
 
 /**
  * Contact endpoint.
@@ -10,7 +11,7 @@ import { deliver, hashIp, clientIp, type Enquiry } from '@/lib/enquiries';
  * so the form works on a preview deploy before any account exists.
  */
 
-const MAX = { name: 120, company: 160, email: 180, phone: 40, type: 60, message: 4000 };
+const MAX = { name: 120, company: 160, email: 180, phone: 40, type: 60, location: 120, message: 4000 };
 
 function str(v: unknown, max: number): string {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
@@ -36,14 +37,14 @@ export async function POST(req: Request) {
     email:   str(body.email, MAX.email),
     phone:   str(body.phone, MAX.phone),
     type:    str(body.type, MAX.type),
+    location: str(body.location, MAX.location),
     message: str(body.message, MAX.message),
   };
 
-  if (!enquiry.name || !enquiry.email || !enquiry.message) {
-    return NextResponse.json(
-      { error: 'Please complete your name, email and message.' },
-      { status: 400 },
-    );
+  // Consent is a required field in V6; the browser enforces it, and so does this.
+  const consented = body.consent === 'on' || body.consent === true;
+  if (!enquiry.type || !enquiry.name || !enquiry.email || !enquiry.message || !consented) {
+    return NextResponse.json({ error: formMessages.missing }, { status: 400 });
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
@@ -67,7 +68,7 @@ export async function POST(req: Request) {
 
     if ((supabaseConfigured || emailConfigured) && !result.stored && !result.emailed) {
       return NextResponse.json(
-        { error: 'We could not send that just now. Please email us directly.' },
+        { error: formMessages.error },
         { status: 502 },
       );
     }
@@ -76,7 +77,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error('[contact] unexpected failure', err);
     return NextResponse.json(
-      { error: 'We could not send that just now. Please email us directly.' },
+      { error: formMessages.error },
       { status: 502 },
     );
   }

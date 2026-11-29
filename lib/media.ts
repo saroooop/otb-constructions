@@ -402,13 +402,10 @@ export const projectMedia: Record<string, ProjectMedia> = {
   },
 
   /*
-   * Westonaria Borwa. Published as "Mega City Housing - Randfontein" until
-   * 29 November 2026, which is what the brief calls it in all four places it
-   * appears. The media LKMD supplied for it is labelled WESTERN MEGA-RDP-SITE,
-   * and the Randfontein scheme of that name is a different, abandoned
-   * development — so the page was carrying the wrong name and, with it,
-   * somebody else's failure. Renamed on the client's instruction; the exact
-   * scheme and phase are still to be confirmed with LKMD.
+   * Mega City Housing – Randfontein, as Site Map V6 names it. V6 is the
+   * source of truth, so the short-lived Westonaria Borwa rename (29 November 2026)
+   * was reverted. The media LKMD supplied is labelled WESTERN MEGA-RDP-SITE;
+   * confirm with LKMD that it is this scheme before launch.
    *
    * This is a live site, not a finished one: the drone
    * stills are dated 24 October 2026 and the ground photography 16 April
@@ -417,104 +414,104 @@ export const projectMedia: Record<string, ProjectMedia> = {
    * frame and nothing about what LKMD's contract covers, because that has not
    * been confirmed.
    */
-  'westonaria-borwa-westonaria': {
-    hero: '/projects/westonaria-borwa-westonaria/hero.jpg',
-    card: '/projects/westonaria-borwa-westonaria/card.jpg',
+  'mega-city-housing-randfontein': {
+    hero: '/projects/mega-city-housing-randfontein/hero.jpg',
+    card: '/projects/mega-city-housing-randfontein/card.jpg',
     film: {
-      src: '/video/proj-westonaria-borwa.mp4',
-      poster: '/posters/proj-westonaria-borwa.jpg',
+      src: '/video/proj-mega-city-housing.mp4',
+      poster: '/posters/proj-mega-city-housing.jpg',
       caption:
         'Aerial film along the reinforced foundations laid out across the site.',
     },
     gallery: [
       {
-        src: '/projects/westonaria-borwa-westonaria/01.jpg',
+        src: '/projects/mega-city-housing-randfontein/01.jpg',
         alt: 'The site from the air, foundations and platforms set out '
           + 'beside the existing township.',
         caption: 'Foundations and platforms set out beside the existing '
           + 'township.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/02.jpg',
+        src: '/projects/mega-city-housing-randfontein/02.jpg',
         alt: 'Cast foundations and strip footings set out across the '
           + 'prepared platform, seen from the air.',
         caption: 'Strip footings cast across the prepared platform.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/03.jpg',
+        src: '/projects/mega-city-housing-randfontein/03.jpg',
         alt: 'Foundations and cast platforms laid out across the cleared '
           + 'site.',
         caption: 'The cleared site, with platforms formed and foundations '
           + 'following.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/04.jpg',
+        src: '/projects/mega-city-housing-randfontein/04.jpg',
         alt: 'A large reinforcement raft being fixed, with the team working '
           + 'across it and the neighbouring township beyond.',
         caption: 'A reinforcement raft being fixed, with the township beyond.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/05.jpg',
+        src: '/projects/mega-city-housing-randfontein/05.jpg',
         alt: 'A roller and a backhoe working the platform, with the township '
           + 'beyond.',
         caption: 'A roller and backhoe working the platform to level.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/06.jpg',
+        src: '/projects/mega-city-housing-randfontein/06.jpg',
         alt: 'The team laying damp-proof sheeting and reinforcement over the '
           + 'foundation bays.',
         caption: 'Damp-proof sheeting and reinforcement laid over the '
           + 'foundation bays.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/07.jpg',
+        src: '/projects/mega-city-housing-randfontein/07.jpg',
         alt: 'Excavated foundation trenches set out in a grid, ready for '
           + 'reinforcement.',
         caption: 'Foundation trenches excavated to a grid, ready for steel.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/08.jpg',
+        src: '/projects/mega-city-housing-randfontein/08.jpg',
         alt: 'A backhoe working alongside the team as reinforcement is '
           + 'placed.',
         caption: 'Steel placed by hand alongside the machine.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/09.jpg',
+        src: '/projects/mega-city-housing-randfontein/09.jpg',
         alt: 'Foundation bays lined with damp-proof membrane and '
           + 'reinforcement, ready for concrete.',
         caption: 'Bays lined and reinforced, ready for concrete.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/10.jpg',
+        src: '/projects/mega-city-housing-randfontein/10.jpg',
         alt: 'A long run of reinforced foundation bays laid out across the '
           + 'site.',
         caption: 'A long run of reinforced foundation bays.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/11.jpg',
+        src: '/projects/mega-city-housing-randfontein/11.jpg',
         alt: 'Cast surface beds on the prepared platform, with the open veld '
           + 'beyond.',
         caption: 'Surface beds cast and curing on the prepared platform.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/12.jpg',
+        src: '/projects/mega-city-housing-randfontein/12.jpg',
         alt: 'Cast surface beds on the prepared ground, with the open veld '
           + 'beyond.',
         caption: 'Completed surface beds, ready for the superstructure.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/13.jpg',
+        src: '/projects/mega-city-housing-randfontein/13.jpg',
         alt: 'Foundations and a cast slab beside the existing houses.',
         caption: 'Foundations and a cast slab, with the existing houses '
           + 'alongside.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/14.jpg',
+        src: '/projects/mega-city-housing-randfontein/14.jpg',
         alt: 'A roller compacting fill across the building platform.',
         caption: 'Compacting fill across the building platform.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/15.jpg',
+        src: '/projects/mega-city-housing-randfontein/15.jpg',
         alt: 'Damp-proof sheeting being laid over the foundation '
           + 'reinforcement.',
         caption: 'Damp-proof sheeting laid over the foundation reinforcement.',

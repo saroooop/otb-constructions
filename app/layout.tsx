@@ -45,17 +45,15 @@ export const metadata: Metadata = {
     'refurbishment contractor',
     'construction management South Africa',
     'design and construct contractor',
-    'property development support',
+    'property development',
     'LKMD Construction',
   ],
   openGraph: {
     type: 'website',
     siteName: brand.full,
     title: `${brand.full} | ${brand.tagline}`,
-    // The share card carried the old OTB positioning — "Southern Africa and
-    // the UK", mining-led — which contradicts both the brief and the page
-    // description beside it. It now repeats the approved description, so a
-    // shared link says the same thing as the page it opens.
+    // Repeats the approved home description, so a shared link says the same
+    // thing as the page it opens.
     description:
       'LKMD Construction plans, designs and builds schools, housing, public buildings, industrial facilities and civil infrastructure for clients across South Africa.',
     images: ['/lkmd-poster.jpg'],
