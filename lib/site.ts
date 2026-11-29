@@ -165,7 +165,7 @@ export const services: Service[] = [
       'wk-duplesis-primary-school-boksburg',
       'new-montic-factory-primary-school-boksburg',
       'veritas-warehouse-nelspruit',
-      'mega-city-housing-randfontein',
+      'westonaria-borwa-westonaria',
     ],
   },
   {
@@ -388,11 +388,12 @@ export const projects: Project[] = [
     image: '/lkmd/tower.jpg',
   },
   {
-    slug: 'mega-city-housing-randfontein',
-    title: 'Mega City Housing', town: 'Randfontein', province: 'Gauteng',
+    slug: 'westonaria-borwa-westonaria',
+    title: 'Westonaria Borwa', town: 'Westonaria', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Building Construction',
     serviceSlug: 'building-construction', onHome: true,
-    summary: 'LKMD Construction built housing for the Mega City housing project in Randfontein, Gauteng.',
+    summary: 'LKMD Construction is carrying out the earthworks, platform and foundations '
+      + 'for the Westonaria Borwa housing development in Westonaria, Gauteng.',
     image: '/lkmd/crane-sunset.jpg',
   },
 ];
