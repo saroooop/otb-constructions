@@ -20,7 +20,14 @@
 
 export type GalleryImage = {
   src: string;
+  /** What is in the frame, for a reader who cannot see it. */
   alt: string;
+  /**
+   * What is happening in it — the stage of the work, the method, why it was
+   * done that way. A layman cannot read that off a photograph of steel and
+   * orange ground, and it is where the expertise shows.
+   */
+  caption?: string;
   /** Portrait plates are given their own tile so they are never cropped to a letterbox. */
   portrait?: boolean;
 };
@@ -54,78 +61,104 @@ export const projectMedia: Record<string, ProjectMedia> = {
         src: '/projects/athlone-girls-high-school-johannesburg/01.jpg',
         alt: 'Overhead view of the school’s tiled roofs around the planted '
           + 'central quadrangle.',
+        caption: 'The refurbished classroom wings enclose the original '
+          + 'quadrangle on all four sides.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/02.jpg',
         alt: 'Aerial view of Athlone Girls High School showing the classroom '
           + 'wings, sports courts and playing field, with jacarandas in '
           + 'flower.',
+        caption: 'The full campus: classroom wings, sports courts and the '
+          + 'playing field.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/03.jpg',
         alt: 'Aerial view of the school and its tennis courts among the '
           + 'surrounding suburb.',
+        caption: 'The school sits inside an established suburb, which shaped '
+          + 'site access throughout.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/04.jpg',
         alt: 'The school grounds from above, with the playing field, courts '
           + 'and jacarandas in flower.',
+        caption: 'New sports facilities were laid out alongside the existing '
+          + 'playing field.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/05.jpg',
         alt: 'Aerial view of the campus, its classroom wings set among '
           + 'mature trees and neighbouring houses.',
+        caption: 'Mature trees across the site were retained, and the works '
+          + 'sequenced around them.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/06.jpg',
         alt: 'Overhead view of the quadrangle enclosed by the school’s '
           + 'pitched tile roofs.',
+        caption: 'The existing pitched tile roofs were retained and made good '
+          + 'rather than replaced.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/07.jpg',
         alt: 'A two-storey classroom block with its steel windows, seen '
           + 'across the courts.',
+        caption: 'A refurbished classroom block, its steel windows overhauled.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/08.jpg',
         alt: 'Face brick elevation with the louvred roof cupola above the '
           + 'tiled roof.',
+        caption: 'The louvred roof cupola above the tiled roof, repaired as '
+          + 'part of the refurbishment.',
         portrait: true,
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/09.jpg',
         alt: 'The courtyard looking along the arched colonnades that enclose '
           + 'it on all sides.',
+        caption: 'The arcaded colonnades that enclose the courtyard on all '
+          + 'sides.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/10.jpg',
         alt: 'The arcade running alongside the classrooms, with brick piers '
           + 'and a tiled floor.',
+        caption: 'New quarry tile flooring laid through the arcade.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/11.jpg',
         alt: 'A covered walkway between classroom blocks leading to an '
           + 'entrance.',
+        caption: 'Covered walkways link the classroom blocks to the '
+          + 'administration entrance.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/12.jpg',
         alt: 'Refurbished washroom with new basins, mixers, mirrors and '
           + 'tiling against the retained face brick.',
+        caption: 'New basins, mixers, mirrors and tiling, set against the '
+          + 'retained face brick.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/13.jpg',
         alt: 'A path alongside the classroom windows, with the covered '
           + 'walkway beyond.',
+        caption: 'Reinstated paving along the classroom elevation.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/14.jpg',
         alt: 'The quadrangle at ground level, showing the face brick arcade, '
           + 'the roof cupola and the planted courtyard.',
+        caption: 'The finished quadrangle, handed back to the school in 2024.',
       },
       {
         src: '/projects/athlone-girls-high-school-johannesburg/15.jpg',
         alt: 'The covered walkway running beside the quadrangle, with brick '
           + 'piers, arched openings and a quarry tile floor.',
+        caption: 'Brick piers, arched openings and a quarry tile floor along '
+          + 'the quadrangle walk.',
         portrait: true,
       },
     ],
@@ -146,77 +179,100 @@ export const projectMedia: Record<string, ProjectMedia> = {
         src: '/projects/saps-ennerdale-police-station-ennerdale/01.jpg',
         alt: 'Aerial view of the Ennerdale police station site, showing the '
           + 'completed roofs, the surfaced yard and the site boundary.',
+        caption: 'The completed station: new roofs, surfaced yard and secured '
+          + 'boundary.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/02.jpg',
         alt: 'Overhead view of the station buildings, the paved yard and the '
           + 'steel shade structures along the boundary.',
+        caption: 'Steel shade structures line the vehicle yard.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/03.jpg',
         alt: 'A completed U-shaped block in face brick under a new sheeted '
           + 'roof, enclosing an unsurfaced courtyard.',
+        caption: 'A completed block in face brick, enclosing the internal '
+          + 'courtyard.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/04.jpg',
         alt: 'The main station buildings from above, showing the hipped '
           + 'roofs, internal courtyard and vehicle bays.',
+        caption: 'Hipped roofs over the main station buildings, with vehicle '
+          + 'bays to the rear.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/05.jpg',
         alt: 'Structural steel shade frames erected on site ahead of '
           + 'sheeting.',
+        caption: 'Shade frames erected and ready for sheeting.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/06.jpg',
         alt: 'Aerial view over the completed roofs and the surfaced yard of '
           + 'the station.',
+        caption: 'Surfacing complete across the working yard.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/07.jpg',
         alt: 'The long single-storey block from the air, with the township '
           + 'beyond the boundary.',
+        caption: 'The station stands directly alongside the community it '
+          + 'serves.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/08.jpg',
         alt: 'The station block and its surfaced yard, seen from above '
           + 'within the perimeter fence.',
+        caption: 'The perimeter fence encloses the full working yard.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/09.jpg',
         alt: 'The station buildings arranged around the yard, seen from the '
           + 'air.',
+        caption: 'The buildings are arranged around a central yard for vehicle '
+          + 'movement.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/10.jpg',
         alt: 'Looking along the side elevation towards the glazed entrance '
           + 'under its steel canopy.',
+        caption: 'The approach to the public entrance, under its steel canopy.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/11.jpg',
         alt: 'The glazed entrance beneath its steel canopy, seen from the '
           + 'forecourt.',
+        caption: 'The glazed community service centre entrance, finished and '
+          + 'handed over.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/12.jpg',
         alt: 'A finished internal corridor with a suspended ceiling and '
           + 'full-height glazing to one side.',
+        caption: 'A finished internal corridor, with suspended ceiling and '
+          + 'full-height glazing.',
         portrait: true,
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/13.jpg',
         alt: 'The face brick side elevation, with the perimeter fence '
           + 'beyond.',
+        caption: 'Face brick throughout, chosen to keep maintenance low.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/14.jpg',
         alt: 'Completed internal walkway with a glazed screen and face brick '
           + 'dado.',
+        caption: 'Completed internal walkway with a glazed screen and face '
+          + 'brick dado.',
       },
       {
         src: '/projects/saps-ennerdale-police-station-ennerdale/15.jpg',
         alt: 'The entrance canopy and glazed screen seen across the new '
           + 'forecourt paving.',
+        caption: 'New forecourt paving laid up to the entrance.',
       },
     ],
   },
@@ -249,76 +305,98 @@ export const projectMedia: Record<string, ProjectMedia> = {
         alt: 'The warehouse from directly above, with roof sheeting laid '
           + 'over part of the span and the bare steel frame still open over '
           + 'the rest.',
+        caption: 'Roof sheeting laid over half the span, with the portal frame '
+          + 'still open over the rest.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/02.jpg',
         alt: 'The warehouse from the air, roof sheeting laid over part of '
           + 'the span with the steel frame still open alongside.',
+        caption: 'Sheeting progresses bay by bay across the frame.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/03.jpg',
         alt: 'The roof steel carried over the concrete wall, with an '
           + 'excavator working at the base.',
+        caption: 'Roof steel carried over the completed wall while earthworks '
+          + 'continue below.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/04.jpg',
         alt: 'The end elevation of the warehouse, its openings formed and '
           + 'the roof steel in place above, with the site compound '
           + 'alongside.',
+        caption: 'The end elevation, its openings formed and the roof steel in '
+          + 'place above.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/05.jpg',
         alt: 'The corner of the concrete block with the roof steel above and '
           + 'the team working below.',
+        caption: 'The office block at the corner of the warehouse, with the '
+          + 'team working below.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/06.jpg',
         alt: 'Looking up at the lattice roof trusses spanning the warehouse '
           + 'before the sheeting was laid.',
+        caption: 'Lattice roof trusses spanning the full width, before the '
+          + 'sheeting went on.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/07.jpg',
         alt: 'Scaffold standing against the concrete walls inside the '
           + 'warehouse, under the open roof steel.',
+        caption: 'Scaffold standing against the concrete walls, under the open '
+          + 'roof steel.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/08.jpg',
         alt: 'The full width of the interior, with the roof steel overhead '
           + 'and the mezzanine floor cast.',
+        caption: 'The mezzanine floor cast, with the roof steel overhead.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/09.jpg',
         alt: 'The building’s elevation with the roof steel in place above '
           + 'the cast floors.',
+        caption: 'Roof steel in place above the cast floors.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/10.jpg',
         alt: 'The sheeted roof over the warehouse, with scaffold standing '
           + 'against the wall and the open steel bay alongside.',
+        caption: 'The sheeted roof, with one bay still open to the frame.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/11.jpg',
         alt: 'The warehouse seen from above within the surrounding '
           + 'industrial area.',
+        caption: 'The warehouse in its industrial setting.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/12.jpg',
         alt: 'The site in its wider setting, with the highway running past.',
+        caption: 'The site sits on the main route through the industrial area.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/13.jpg',
         alt: 'Ground level inside the warehouse, looking along the line of '
           + 'columns to the mezzanine above.',
+        caption: 'The line of columns carrying the mezzanine above.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/14.jpg',
         alt: 'The roof trusses carried over the two-level structure inside '
           + 'the building.',
+        caption: 'Roof trusses carried over the two-level internal structure.',
       },
       {
         src: '/projects/veritas-warehouse-nelspruit/15.jpg',
         alt: 'A cast concrete stair flight inside the building, seen from '
           + 'the landing above.',
+        caption: 'A cast in-situ concrete stair flight, seen from the landing '
+          + 'above.',
       },
     ],
   },
@@ -353,74 +431,93 @@ export const projectMedia: Record<string, ProjectMedia> = {
         src: '/projects/westonaria-borwa-westonaria/01.jpg',
         alt: 'The site from the air, foundations and platforms set out '
           + 'beside the existing township.',
+        caption: 'Foundations and platforms set out beside the existing '
+          + 'township.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/02.jpg',
         alt: 'Cast foundations and strip footings set out across the '
           + 'prepared platform, seen from the air.',
+        caption: 'Strip footings cast across the prepared platform.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/03.jpg',
         alt: 'Foundations and cast platforms laid out across the cleared '
           + 'site.',
+        caption: 'The cleared site, with platforms formed and foundations '
+          + 'following.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/04.jpg',
         alt: 'A large reinforcement raft being fixed, with the team working '
           + 'across it and the neighbouring township beyond.',
+        caption: 'A reinforcement raft being fixed, with the township beyond.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/05.jpg',
         alt: 'A roller and a backhoe working the platform, with the township '
           + 'beyond.',
+        caption: 'A roller and backhoe working the platform to level.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/06.jpg',
         alt: 'The team laying damp-proof sheeting and reinforcement over the '
+          + 'foundation bays.',
+        caption: 'Damp-proof sheeting and reinforcement laid over the '
           + 'foundation bays.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/07.jpg',
         alt: 'Excavated foundation trenches set out in a grid, ready for '
           + 'reinforcement.',
+        caption: 'Foundation trenches excavated to a grid, ready for steel.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/08.jpg',
         alt: 'A backhoe working alongside the team as reinforcement is '
           + 'placed.',
+        caption: 'Steel placed by hand alongside the machine.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/09.jpg',
         alt: 'Foundation bays lined with damp-proof membrane and '
           + 'reinforcement, ready for concrete.',
+        caption: 'Bays lined and reinforced, ready for concrete.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/10.jpg',
         alt: 'A long run of reinforced foundation bays laid out across the '
           + 'site.',
+        caption: 'A long run of reinforced foundation bays.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/11.jpg',
         alt: 'Cast surface beds on the prepared platform, with the open veld '
           + 'beyond.',
+        caption: 'Surface beds cast and curing on the prepared platform.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/12.jpg',
         alt: 'Cast surface beds on the prepared ground, with the open veld '
           + 'beyond.',
+        caption: 'Completed surface beds, ready for the superstructure.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/13.jpg',
         alt: 'Foundations and a cast slab beside the existing houses.',
+        caption: 'Foundations and a cast slab, with the existing houses '
+          + 'alongside.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/14.jpg',
         alt: 'A roller compacting fill across the building platform.',
+        caption: 'Compacting fill across the building platform.',
       },
       {
         src: '/projects/westonaria-borwa-westonaria/15.jpg',
         alt: 'Damp-proof sheeting being laid over the foundation '
           + 'reinforcement.',
+        caption: 'Damp-proof sheeting laid over the foundation reinforcement.',
       },
     ],
   },

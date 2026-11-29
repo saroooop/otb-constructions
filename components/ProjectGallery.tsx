@@ -54,8 +54,13 @@ export default function ProjectGallery({
    */
   const tile = (img: GalleryImage, i: number, ratio: string) => (
     <Reveal key={img.src} delay={(i % 3) * 90}>
-      <figure style={{ margin: 0, background: brand.color.concrete }}>
-        <div style={{ position: 'relative', aspectRatio: ratio, overflow: 'hidden' }}>
+      <figure style={{ margin: 0 }}>
+        <div
+          style={{
+            position: 'relative', aspectRatio: ratio,
+            overflow: 'hidden', background: brand.color.concrete,
+          }}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={img.src}
@@ -74,6 +79,18 @@ export default function ProjectGallery({
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
+        {img.caption && (
+          <figcaption
+            style={{
+              padding: '10px 2px 0',
+              fontSize: '0.84rem',
+              lineHeight: 1.55,
+              color: '#5C6B7A',
+            }}
+          >
+            {img.caption}
+          </figcaption>
+        )}
       </figure>
     </Reveal>
   );
@@ -104,6 +121,7 @@ export default function ProjectGallery({
           flex-wrap: wrap;
           justify-content: center;
           gap: 4px;
+          align-items: start;
         }
         /* A third of the row, less its share of the two gutters. */
         .proj-gal > * { flex: 0 0 calc((100% - 8px) / 3); min-width: 0; }

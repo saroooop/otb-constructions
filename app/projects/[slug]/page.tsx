@@ -6,6 +6,7 @@ import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
 import ProjectGallery from '@/components/ProjectGallery';
+import InlineFilm from '@/components/InlineFilm';
 import { services } from '@/lib/site';
 import { getProjects, getProject } from '@/lib/db';
 import { getProjectMedia } from '@/lib/media';
@@ -274,6 +275,31 @@ export default async function ProjectPage(
       </section>
 
       {media && <ProjectGallery images={media.gallery} title={project.title} />}
+
+      {/*
+        The drone film, after the photographs rather than instead of them. It
+        is also the hero's background, where it sits behind a dark overlay and
+        the page title and can barely be seen — here it gets the full frame and
+        a caption, so the footage is actually watchable. InlineFilm fetches
+        nothing until the band is nearly in view, and asks before loading on a
+        phone.
+      */}
+      {media?.film && (
+        <section className="section-sm" aria-label={`Film of ${project.title}`}>
+          <div className="container">
+            <Reveal>
+              <p className="eyebrow" style={{ marginBottom: 20 }}>Film</p>
+            </Reveal>
+            <Reveal delay={90}>
+              <InlineFilm
+                src={media.film.src}
+                poster={media.film.poster}
+                caption={media.film.caption}
+              />
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       <CtaBand />
     </>
