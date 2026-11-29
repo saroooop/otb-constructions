@@ -43,11 +43,13 @@ export const mainNav = [
 
 /* ── The standard call-to-action band ─────────────────────── */
 export const ctaBand = {
-  heading: 'Looking for an expert team to manage your construction requirements?',
-  body: 'Get in touch with LKMD today. Tell us what you need built and where, and we will be delighted to help.',
+  heading: 'Discuss your project with LKMD.',
+  body:
+    'Tell us where your project is based, what it involves and what stage it '
+    + 'has reached. We’ll direct your enquiry to the relevant team.',
   buttons: [
-    { label: 'Start a project', href: '/contact' },
-    { label: 'See our projects', href: '/projects' },
+    { label: 'Discuss your project', href: '/contact' },
+    { label: 'View our projects', href: '/projects' },
   ],
 };
 
@@ -56,12 +58,20 @@ export const home = {
   title: 'LKMD Construction | Building & Civil Engineering Contractor, South Africa',
   description:
     'LKMD Construction plans, designs and builds schools, housing, public buildings, industrial facilities and civil infrastructure for clients across South Africa.',
-  heroHeadline: 'Quality building and civil engineering, delivered on time and within budget',
+  heroHeadline: 'Building and civil engineering across South Africa',
   heroBody:
-    'LKMD Construction is a multi-disciplinary construction company. We plan, design and build for government, commercial, industrial and residential clients across South Africa, from our African head office in Centurion and offices in Cape Town, Durban and East London, with further offices in the United Kingdom and Nigeria.',
-  introHeading: 'A one-stop shop for planning, design and construction',
+    'LKMD Construction plans, designs and delivers building and civil '
+    + 'engineering projects for government, commercial, industrial and '
+    + 'residential clients. Our work includes new schools and public '
+    + 'buildings, housing infrastructure, warehouses and the refurbishment '
+    + 'of existing properties.',
+  introHeading: 'One team from planning to handover',
   introBody:
-    'Our range of skills means one company can take your project from early planning and design through to construction and handover. Clients get strong technical competence, local knowledge and a team that stays responsive from start to finish.',
+    'We bring architects, engineers, quantity surveyors, project managers '
+    + 'and site teams together around the needs of each project. Our project '
+    + 'managers plan the programme and resources, our site teams coordinate '
+    + 'the work, and our Quality Control team checks materials and '
+    + 'workmanship through to handover.',
   whyHeading: 'Why choose LKMD',
   why: [
     { title: 'Experience and expertise', body: 'Our engineers and construction managers support technically complex projects and keep them on time and within budget.' },
@@ -70,8 +80,11 @@ export const home = {
     { title: 'Commitment to quality',    body: 'Quality control and quality assurance are a department of their own at LKMD, not an afterthought.' },
   ],
   caresLine: {
-    heading: 'Building stronger communities',
-    body: 'We create training opportunities, support local jobs and suppliers, and work to reduce waste on every site.',
+    heading: 'Working with local communities',
+    body:
+      'We give interns practical experience across all seven departments. '
+      + 'Where possible, we hire locally and work with suppliers and '
+      + 'subcontractors in the communities where we build.',
   },
 };
 
@@ -415,9 +428,11 @@ export const formMessages = {
 };
 
 export const cookieBanner = {
-  text: 'This website uses cookies to see how visitors use it, so we can improve it. You can accept or decline analytics cookies.',
-  accept: 'Accept',
-  decline: 'Decline',
+  text:
+    'We use optional analytics cookies to understand how visitors use this '
+    + 'website. You can accept or decline them.',
+  accept: 'Accept analytics',
+  decline: 'Decline analytics',
   link: { label: 'Cookie Notice', href: '/cookie-notice' },
 };
 

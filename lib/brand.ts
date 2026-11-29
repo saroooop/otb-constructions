@@ -37,6 +37,10 @@ export const brand = {
   tagline:   '…Innovating Tomorrow, Engineering Today',
   motto:     '…Innovating Tomorrow, Engineering Today',
   strapline: 'Building and civil engineering construction across South Africa',
+  /** The footer's own sentence, per the copy revision. */
+  footerDescription:
+    'LKMD Construction delivers building and civil engineering projects across '
+    + 'South Africa, with offices in South Africa, the United Kingdom and Nigeria.',
   /** Said wherever the UK branch is relevant. SA first, always. */
   reach:     'South Africa, with offices in Nigeria and the United Kingdom',
 
