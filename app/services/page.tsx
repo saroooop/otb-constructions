@@ -20,7 +20,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Planning, design and construction under one roof"
-        lede="From simple refurbishments to major new buildings and infrastructure, LKMD provides a full range of professional construction services. Choose a service below, or tell us about your project."
+        lede="LKMD supports new buildings, civil works and improvements to existing properties. Clients can appoint us for a defined package or bring our planning, design and construction teams together for wider project delivery."
         image="/lkmd/site-team.jpg"
         video="/video/services.mp4"
         poster="/posters/services.jpg"
@@ -31,7 +31,7 @@ export default function ServicesPage() {
       <section className="section">
         <div className="container">
           <Reveal>
-            <p className="eyebrow" style={{ marginBottom: 22 }}>Three areas of expertise</p>
+            <p className="eyebrow" style={{ marginBottom: 22 }}>Construction, engineering and project management</p>
           </Reveal>
 
           <div

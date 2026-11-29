@@ -27,7 +27,7 @@ export default function HealthSafetyPage() {
       <PageHero
         eyebrow="Health & safety"
         title="Our people are our greatest resource"
-        lede="The human element comes first on every project we undertake. We are committed to health and safety standards that go beyond what the law requires, and to the utmost care of everyone on our sites."
+        lede="Staff and subcontractors receive site inductions and regular health and safety training, and everyone on site can report a safety concern immediately."
         image="/lkmd/team-lineup.jpg"
         video="/video/safety.mp4"
         poster="/posters/safety.jpg"
@@ -42,25 +42,25 @@ export default function HealthSafetyPage() {
             style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 72, alignItems: 'start' }}
           >
             <Reveal>
-              <p className="eyebrow" style={{ marginBottom: 22 }}>Safety on every site</p>
+              <p className="eyebrow" style={{ marginBottom: 22 }}>How we manage safety on site</p>
               <h2 className="display-sm">
-                Beyond what
+                Trained, inducted,
                 <br />
-                the law requires.
+                and able to speak up.
               </h2>
             </Reveal>
             <Reveal delay={120}>
               <p className="rule-left" style={{ marginBottom: 26 }}>
-                Every member of staff and every subcontractor receives site inductions
-                and regular health and safety training.
+                Staff and subcontractors receive site inductions and regular
+                health and safety training.
               </p>
               <p className="lede" style={{ marginBottom: 20 }}>
-                Safety is part of our company values, and everyone on site is
-                empowered to report a safety concern immediately.
+                Our dedicated Safety, Health &amp; Environment team supports risk
+                assessment, first aid and occupational health and safety
+                training.
               </p>
               <p className="lede">
-                Our dedicated Safety, Health &amp; Environment department includes SHE
-                officers, first aid officers and OHS trainers.
+                Everyone on site can report a safety concern immediately.
               </p>
             </Reveal>
           </div>

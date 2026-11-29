@@ -33,6 +33,11 @@ export type GalleryImage = {
 };
 
 export type ProjectMedia = {
+  /**
+   * The heading above the gallery. "Photographs" where a project has no
+   * better word for what the set actually shows.
+   */
+  galleryHeading?: string;
   /** Full-size plate behind the project page title. */
   hero: string;
   /**
@@ -165,6 +170,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
   },
 
   'saps-ennerdale-police-station-ennerdale': {
+    galleryHeading: 'Construction and completed works',
     hero: '/projects/saps-ennerdale-police-station-ennerdale/hero.jpg',
     card: '/projects/saps-ennerdale-police-station-ennerdale/card.jpg',
     film: {
@@ -290,6 +296,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
    * so 01, 04 and the hero are cut to leave only distant roofs.
    */
   'veritas-warehouse-nelspruit': {
+    galleryHeading: 'Warehouse construction',
     hero: '/projects/veritas-warehouse-nelspruit/hero.jpg',
     card: '/projects/veritas-warehouse-nelspruit/card.jpg',
     film: {
@@ -418,6 +425,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
    * been confirmed.
    */
   'westonaria-borwa-westonaria': {
+    galleryHeading: 'Platform and foundation works',
     hero: '/projects/westonaria-borwa-westonaria/hero.jpg',
     card: '/projects/westonaria-borwa-westonaria/card.jpg',
     film: {

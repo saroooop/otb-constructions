@@ -18,7 +18,7 @@ export default function OurPeoplePage() {
       <PageHero
         eyebrow="Our people"
         title="The right expertise on every project"
-        lede="Our people are our greatest resource. Each project team is put together from specialists across our departments, so the right knowledge and experience are in place from day one."
+        lede="Our seven departments work together from tender preparation and project planning through to site delivery and handover. Every department gives interns practical experience alongside its specialists."
         image="/lkmd/turbines.jpg"
         video="/video/structure.mp4"
         poster="/posters/structure.jpg"
@@ -55,14 +55,13 @@ export default function OurPeoplePage() {
       <section className="section">
         <div className="container">
           <Reveal>
-            <p className="eyebrow" style={{ marginBottom: 22 }}>How we are organised</p>
+            <p className="eyebrow" style={{ marginBottom: 22 }}>How LKMD is organised</p>
             <h2 className="display-sm" style={{ maxWidth: 680, marginBottom: 20 }}>
               Led by a board, delivered by seven departments.
             </h2>
             <p className="lede" style={{ maxWidth: 640, marginBottom: 48 }}>
-              LKMD is led by a Board of Directors and a Managing Director, supported
-              by two Deputy Managing Directors. Our work is organised in seven
-              departments.
+              The Board of Directors and Managing Director lead LKMD, supported
+              by two Deputy Managing Directors.
             </p>
           </Reveal>
 

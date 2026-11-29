@@ -106,7 +106,7 @@ export default async function ProjectPage(
                   borderTop: `3px solid ${brand.color.red}`, position: 'sticky', top: 120,
                 }}
               >
-                <p className="eyebrow" style={{ marginBottom: 24 }}>Key facts</p>
+                <p className="eyebrow" style={{ marginBottom: 24 }}>Project facts</p>
                 {facts.map((f, i) => (
                   <div
                     key={f.k}
@@ -194,19 +194,11 @@ export default async function ProjectPage(
                   }}
                 >
                   <h2 style={{ fontSize: '1.08rem', marginBottom: 12 }}>
-                    More detail on this project
+                    Ask about this project
                   </h2>
                   <p style={{ fontSize: '0.92rem', color: '#5C6B7A', lineHeight: 1.85, marginBottom: 20 }}>
-                    {media
-                      /* Photographs are on the page now, so only the written
-                         detail is still outstanding — claiming otherwise would
-                         be contradicted by the gallery directly below. */
-                      ? 'Scope, contract details and programme for this project are '
-                        + 'being prepared for publication. If you are assessing us for '
-                        + 'similar work, ask and we will talk you through it directly.'
-                      : 'Scope, contract details and photographs of the finished work are '
-                        + 'being prepared for publication. If you are assessing us for similar '
-                        + 'work, ask and we will talk you through it directly.'}
+                    If you are assessing us for similar work, ask and we will
+                    talk you through it directly.
                   </p>
                   <Link href="/contact" className="btn btn-outline">
                     Ask about this project
@@ -274,7 +266,13 @@ export default async function ProjectPage(
         `}</style>
       </section>
 
-      {media && <ProjectGallery images={media.gallery} title={project.title} />}
+      {media && (
+        <ProjectGallery
+          images={media.gallery}
+          title={project.title}
+          heading={media.galleryHeading}
+        />
+      )}
 
       {/*
         The drone film, after the photographs rather than instead of them. It

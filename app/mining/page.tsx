@@ -30,7 +30,7 @@ export default function MiningPage() {
       <PageHero
         eyebrow="Mining infrastructure"
         title="A mine is a construction programme first"
-        lede="Before a mine produces anything, someone builds the road in, the pad it stands on, the plant that treats the ore and the water and power that keep it running. That is the work we are built for."
+        lede="LKMD brings together civil engineering, building construction and project management for mining infrastructure. We plan around the conditions that shape work on remote sites, including access, water and power availability, material deliveries and workforce mobilisation."
         image="/disciplines/roads-earthworks.jpg"
         video="/video/mining.mp4"
         poster="/posters/mining.jpg"
@@ -41,7 +41,7 @@ export default function MiningPage() {
       <section className="section">
         <div className="container">
           <Reveal>
-            <p className="eyebrow" style={{ marginBottom: 22 }}>What we build</p>
+            <p className="eyebrow" style={{ marginBottom: 22 }}>Work packages</p>
             <h2 className="display-sm" style={{ maxWidth: 700, marginBottom: 20 }}>
               Access, then plant, then everything that keeps it running.
             </h2>
@@ -96,7 +96,7 @@ export default function MiningPage() {
       <section style={{ background: brand.color.navy900, color: '#fff', padding: '104px 0' }}>
         <div className="container">
           <Reveal>
-            <p className="eyebrow" style={{ marginBottom: 22 }}>Why this work</p>
+            <p className="eyebrow" style={{ marginBottom: 22 }}>Planning work on remote sites</p>
             <h2 className="display-sm" style={{ color: '#fff', maxWidth: 720, marginBottom: 48 }}>
               Remote sites reward contractors who can do more than one thing.
             </h2>

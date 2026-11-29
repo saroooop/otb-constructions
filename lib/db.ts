@@ -22,7 +22,23 @@ const PUBLISHABLE = process.env.SUPABASE_PUBLISHABLE_KEY;
 /** Re-fetch at most once a minute; editors see changes without a deploy. */
 export const revalidate = 60;
 
+/*
+ * A review switch, for preview deployments only.
+ *
+ * Supabase holds the live project titles and summaries, so a copy revision
+ * cannot be previewed by changing the codebase alone — the database would win
+ * and the preview would show the current wording. Writing the revision into
+ * the database instead would publish it to the live site immediately, branch
+ * or no branch.
+ *
+ * With CONTENT_SOURCE=static the reads are skipped and the content in
+ * lib/site.ts renders instead. Set it on the Preview environment and nowhere
+ * else; production has no value for it and behaves exactly as before.
+ */
+const STATIC_ONLY = process.env.CONTENT_SOURCE === 'static';
+
 async function query<T>(path: string): Promise<T[] | null> {
+  if (STATIC_ONLY) return null;
   if (!URL_ || !PUBLISHABLE) return null;
   try {
     const res = await fetch(`${URL_.replace(/\/$/, '')}/rest/v1/${path}`, {
