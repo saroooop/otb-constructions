@@ -24,12 +24,11 @@ export default function ContactPage() {
                 maxWidth: 760, marginBottom: 24,
               }}
             >
-              Get in touch
+              Talk to us about your project
             </h1>
             <p className="lede" style={{ maxWidth: 600 }}>
-              We welcome enquiries about your construction and engineering needs.
-              Tell us what you are planning and where, and we will put you in touch
-              with the right person.
+              Tell us what you’re planning, where it’s based and what support
+              you need. We’ll direct your enquiry to the relevant LKMD team.
             </p>
           </Reveal>
         </div>

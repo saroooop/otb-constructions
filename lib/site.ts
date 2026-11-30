@@ -43,11 +43,13 @@ export const mainNav = [
 
 /* ── The standard call-to-action band ─────────────────────── */
 export const ctaBand = {
-  heading: 'Looking for an expert team to manage your construction requirements?',
-  body: 'Get in touch with LKMD today. Tell us what you need built and where, and we will be delighted to help.',
+  heading: 'Discuss your project with LKMD.',
+  body:
+    'Tell us where your project is based, what it involves and what stage it '
+    + 'has reached. We’ll direct your enquiry to the relevant team.',
   buttons: [
-    { label: 'Start a project', href: '/contact' },
-    { label: 'See our projects', href: '/projects' },
+    { label: 'Discuss your project', href: '/contact' },
+    { label: 'View our projects', href: '/projects' },
   ],
 };
 
@@ -56,12 +58,20 @@ export const home = {
   title: 'LKMD Construction | Building & Civil Engineering Contractor, South Africa',
   description:
     'LKMD Construction plans, designs and builds schools, housing, public buildings, industrial facilities and civil infrastructure for clients across South Africa.',
-  heroHeadline: 'Quality building and civil engineering, delivered on time and within budget',
+  heroHeadline: 'Building and civil engineering across South Africa',
   heroBody:
-    'LKMD Construction is a multi-disciplinary construction company. We plan, design and build for government, commercial, industrial and residential clients across South Africa, from our African head office in Centurion and offices in Cape Town, Durban and East London, with further offices in the United Kingdom and Nigeria.',
-  introHeading: 'A one-stop shop for planning, design and construction',
+    'LKMD Construction plans, designs and delivers building and civil '
+    + 'engineering projects for government, commercial, industrial and '
+    + 'residential clients. Our work includes new schools and public '
+    + 'buildings, housing infrastructure, warehouses and the refurbishment '
+    + 'of existing properties.',
+  introHeading: 'One team from planning to handover',
   introBody:
-    'Our range of skills means one company can take your project from early planning and design through to construction and handover. Clients get strong technical competence, local knowledge and a team that stays responsive from start to finish.',
+    'We bring architects, engineers, quantity surveyors, project managers '
+    + 'and site teams together around the needs of each project. Our project '
+    + 'managers plan the programme and resources, our site teams coordinate '
+    + 'the work, and our Quality Control team checks materials and '
+    + 'workmanship through to handover.',
   whyHeading: 'Why choose LKMD',
   why: [
     { title: 'Experience and expertise', body: 'Our engineers and construction managers support technically complex projects and keep them on time and within budget.' },
@@ -70,8 +80,11 @@ export const home = {
     { title: 'Commitment to quality',    body: 'Quality control and quality assurance are a department of their own at LKMD, not an afterthought.' },
   ],
   caresLine: {
-    heading: 'Building stronger communities',
-    body: 'We create training opportunities, support local jobs and suppliers, and work to reduce waste on every site.',
+    heading: 'Working with local communities',
+    body:
+      'We give interns practical experience across all seven departments. '
+      + 'Where possible, we hire locally and work with suppliers and '
+      + 'subcontractors in the communities where we build.',
   },
 };
 
@@ -124,7 +137,9 @@ export const services: Service[] = [
   {
     slug: 'building-construction',
     title: 'Building Construction',
-    short: 'Housing, schools, hospitals, offices, retail, factories and public buildings, from new builds to major extensions.',
+    short:
+      'New buildings and extensions for public, residential, commercial '
+      + 'and industrial clients.',
     image: '/lkmd/site-team.jpg',
     pageTitle: 'Building Construction Contractor | LKMD Construction',
     description:
@@ -171,7 +186,9 @@ export const services: Service[] = [
   {
     slug: 'civil-structural-engineering',
     title: 'Civil & Structural Engineering',
-    short: 'Roads, new routes and infrastructure, backed by in-house designs, engineering reports and calculations.',
+    short:
+      'Engineering design, technical reports and civil works for roads, '
+      + 'infrastructure and building projects.',
     image: '/lkmd/tower.jpg',
     pageTitle: 'Civil & Structural Engineering | LKMD Construction',
     description:
@@ -203,7 +220,7 @@ export const services: Service[] = [
   {
     slug: 'refurbishment-renovation-maintenance',
     title: 'Refurbishment, Renovation & Maintenance',
-    short: 'From minor repairs and redecoration to full refurbishments and planned maintenance contracts.',
+    short: 'Building upgrades, repairs and planned maintenance.',
     image: '/lkmd/refurb-interior.jpg',
     pageTitle: 'Refurbishment, Renovation & Maintenance | LKMD Construction',
     description:
@@ -230,7 +247,9 @@ export const services: Service[] = [
   {
     slug: 'construction-management',
     title: 'Construction Management',
-    short: 'Pre-construction planning, site management, construction monitoring and full project management.',
+    short:
+      'Programme planning, site management, subcontractor coordination and '
+      + 'progress reporting.',
     image: '/lkmd/engineer-white.jpg',
     pageTitle: 'Construction & Project Management | LKMD Construction',
     description:
@@ -258,7 +277,9 @@ export const services: Service[] = [
   {
     slug: 'design-and-construct',
     title: 'Design & Construct',
-    short: 'One team managing design and construction, from the first drawings to handover.',
+    short:
+      'A single appointment covering design coordination and construction '
+      + 'through to handover.',
     image: '/lkmd/crane-sunset.jpg',
     pageTitle: 'Design & Construct | LKMD Construction',
     description:
@@ -284,7 +305,9 @@ export const services: Service[] = [
   {
     slug: 'property-development-support',
     title: 'Property Development Support',
-    short: 'Support for residential and commercial developers, from inception to completion.',
+    short:
+      'Early technical advice and delivery support for residential and '
+      + 'commercial developments.',
     image: '/lkmd/development-mixeduse.jpg',
     pageTitle: 'Property Development Support | LKMD Construction',
     description:
@@ -343,8 +366,11 @@ export const projects: Project[] = [
     title: 'Athlone Girls High School', town: 'Johannesburg', province: 'Gauteng',
     sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
     onHome: true,
-    summary: 'LKMD Construction refurbished existing buildings and built new facilities '
-      + 'at Athlone Girls High School in Johannesburg, Gauteng.',
+    summary:
+      'LKMD refurbished and expanded this public secondary school in '
+      + 'Observatory, Johannesburg. We carried out the works on behalf of '
+      + 'Temi Construction for a project commissioned by the Gauteng '
+      + 'Department of Infrastructure Development.',
     image: '/lkmd/concrete.jpg',
   },
   {
@@ -352,7 +378,9 @@ export const projects: Project[] = [
     title: 'Five Inner City Hostels Refurbishment', town: 'Johannesburg', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Refurbishment, Renovation & Maintenance',
     serviceSlug: 'refurbishment-renovation-maintenance', onHome: true,
-    summary: 'LKMD Construction refurbished five inner-city hostels in Johannesburg, Gauteng.',
+    summary:
+      'LKMD refurbished five inner-city hostels in Johannesburg, Gauteng. '
+      + 'This project is part of our Housing & Human Settlements portfolio.',
     image: '/lkmd/highrise.jpg',
   },
   {
@@ -360,7 +388,10 @@ export const projects: Project[] = [
     title: 'SAPS Ennerdale Police Station', town: 'Ennerdale', province: 'Gauteng',
     sector: 'Government & Public Buildings', service: 'Building Construction',
     serviceSlug: 'building-construction', onHome: true,
-    summary: 'LKMD Construction built the South African Police Service station in Ennerdale, Gauteng.',
+    summary:
+      'LKMD constructed the South African Police Service station in '
+      + 'Ennerdale, Gauteng. The project gallery shows the public entrance, '
+      + 'community service centre, internal courtyard and vehicle yard.',
     image: '/lkmd/skybridge.jpg',
   },
   {
@@ -368,7 +399,8 @@ export const projects: Project[] = [
     title: 'WK Duplesis Primary School', town: 'Boksburg', province: 'Gauteng',
     sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
     onHome: true,
-    summary: 'LKMD Construction built WK Duplesis Primary School in Boksburg, Gauteng.',
+    summary:
+      'LKMD constructed WK Duplesis Primary School in Boksburg, Gauteng. ',
     image: '/lkmd/site-team.jpg',
   },
   {
@@ -376,7 +408,9 @@ export const projects: Project[] = [
     title: 'New Montic Factory Primary School', town: 'Boksburg', province: 'Gauteng',
     sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
     onHome: false,
-    summary: 'LKMD Construction built New Montic Factory Primary School in Boksburg, Gauteng.',
+    summary:
+      'LKMD constructed New Montic Factory Primary School in Boksburg, '
+      + 'Gauteng.',
     image: '/lkmd/engineers-laptop.jpg',
   },
   {
@@ -384,7 +418,11 @@ export const projects: Project[] = [
     title: 'Veritas Warehouse', town: 'Nelspruit', province: 'Mpumalanga',
     sector: 'Industrial & Commercial', service: 'Building Construction',
     serviceSlug: 'building-construction', onHome: true,
-    summary: 'LKMD Construction built the Veritas warehouse in Nelspruit, Mpumalanga.',
+    summary:
+      'LKMD constructed the Veritas Warehouse in Nelspruit, Mpumalanga. The '
+      + 'project gallery documents the installation of the steel roof '
+      + 'structure, the concrete mezzanine and the in-situ concrete '
+      + 'staircase.',
     image: '/lkmd/tower.jpg',
   },
   {
@@ -392,8 +430,12 @@ export const projects: Project[] = [
     title: 'Westonaria Borwa', town: 'Westonaria', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Building Construction',
     serviceSlug: 'building-construction', onHome: true,
-    summary: 'LKMD Construction is carrying out the earthworks, platform and foundations '
-      + 'for the Westonaria Borwa housing development in Westonaria, Gauteng.',
+    summary:
+      'LKMD’s scope at the Westonaria Borwa housing development in Gauteng '
+      + 'covers earthworks, platform preparation and foundations. The project '
+      + 'gallery shows platform compaction, excavation of foundation '
+      + 'trenches, placement of reinforcement and casting of concrete surface '
+      + 'beds.',
     image: '/lkmd/crane-sunset.jpg',
   },
 ];
@@ -415,9 +457,11 @@ export const formMessages = {
 };
 
 export const cookieBanner = {
-  text: 'This website uses cookies to see how visitors use it, so we can improve it. You can accept or decline analytics cookies.',
-  accept: 'Accept',
-  decline: 'Decline',
+  text:
+    'We use optional analytics cookies to understand how visitors use this '
+    + 'website. You can accept or decline them.',
+  accept: 'Accept analytics',
+  decline: 'Decline analytics',
   link: { label: 'Cookie Notice', href: '/cookie-notice' },
 };
 

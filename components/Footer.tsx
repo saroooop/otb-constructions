@@ -48,7 +48,7 @@ export default function Footer() {
             </h2>
           </div>
           <Link href="/contact" className="btn btn-primary">
-            Start a project
+            Discuss your project
             <ArrowRight size={14} strokeWidth={2.4} />
           </Link>
         </div>
@@ -72,9 +72,7 @@ export default function Footer() {
               marginTop: 22, maxWidth: 320,
             }}
           >
-            {brand.strapline}. {brand.tagline}
-            <br />
-            <span style={{ color: '#6E8399' }}>With offices in Nigeria and the United Kingdom.</span>
+            {brand.footerDescription}
           </p>
         </div>
 

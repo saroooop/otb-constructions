@@ -13,19 +13,19 @@ export const metadata: Metadata = {
 const pillars = [
   {
     title: 'Training and development',
-    body: 'We create training and development opportunities on our projects, and every department at LKMD takes on interns who learn alongside experienced professionals.',
+    body: 'Interns in each of our seven departments learn alongside experienced professionals and gain practical experience in construction, engineering, safety, quality or administration.',
   },
   {
-    title: 'Local employment and supply chains',
-    body: 'Wherever we can, we employ people from the communities around our sites and buy from local suppliers and subcontractors. A social facilitator in our team works with communities from the start of each project.',
+    title: 'Working with the communities where we build',
+    body: 'Our social facilitator engages with local communities from the start of each project. Where possible, we hire locally and work with local suppliers and subcontractors.',
   },
   {
-    title: 'Charitable contributions and partnerships',
-    body: 'We support the communities where we build through charitable contributions and partnerships with organisations already working in them.',
+    title: 'Local partnerships and environmental responsibility',
+    body: 'We support community organisations through partnerships and charitable contributions. On site, we work to reduce waste and manage the environmental impact of construction.',
   },
   {
-    title: 'Building sustainably',
-    body: 'We use sustainable construction practices and work to reduce waste on our sites.',
+    title: 'Work with us',
+    body: 'If you’re a local supplier or subcontractor, tell us what you do and where you work.',
   },
 ];
 
@@ -35,7 +35,7 @@ export default function LkmdCaresPage() {
       <PageHero
         eyebrow="LKMD Cares"
         title="Empowering communities and promoting sustainability"
-        lede="We want our impact to reach beyond the buildings and infrastructure we deliver. We support the communities where we work, and we operate in an environmentally responsible way."
+        lede="Our social facilitator engages with local communities from the start of each project. Where possible, we hire locally and work with local suppliers and subcontractors."
         image="/lkmd/children.jpg"
         video="/video/cares.mp4"
         poster="/posters/cares.jpg"

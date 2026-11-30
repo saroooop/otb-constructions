@@ -232,13 +232,22 @@ export default async function HomePage() {
               }}
             >
               <div>
-                <p className="eyebrow" style={{ marginBottom: 22 }}>What we do</p>
+                <p className="eyebrow" style={{ marginBottom: 22 }}>Our services</p>
                 <h2 className="display-sm" style={{ maxWidth: 520 }}>
                   Six services, one accountable team.
                 </h2>
+                {/* The copy revision asks for a direct route to mining. */}
+                <p style={{ marginTop: 16, fontSize: '0.95rem' }}>
+                  <Link
+                    href="/mining"
+                    style={{ color: brand.color.red, fontWeight: 600, textDecoration: 'none' }}
+                  >
+                    Mining Infrastructure →
+                  </Link>
+                </p>
               </div>
               <Link href="/services" className="btn btn-outline">
-                All services
+                View all services
                 <ArrowRight size={14} strokeWidth={2.4} />
               </Link>
             </div>
@@ -281,13 +290,17 @@ export default async function HomePage() {
               }}
             >
               <div>
-                <p className="eyebrow" style={{ marginBottom: 22 }}>Featured projects</p>
+                <p className="eyebrow" style={{ marginBottom: 22 }}>Past and current projects</p>
                 <h2 className="display-sm" style={{ maxWidth: 520 }}>
                   Schools, housing, public buildings.
                 </h2>
+                <p style={{ marginTop: 16, fontSize: '0.95rem', color: '#5C6B7A', maxWidth: 520 }}>
+                  Explore LKMD’s work across education, housing, public
+                  buildings and industrial facilities.
+                </p>
               </div>
               <Link href="/projects" className="btn btn-outline">
-                See all projects
+                View all projects
                 <ArrowRight size={14} strokeWidth={2.4} />
               </Link>
             </div>
@@ -375,7 +388,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container">
           <Reveal>
-            <p className="eyebrow" style={{ marginBottom: 22 }}>Our clients</p>
+            <p className="eyebrow" style={{ marginBottom: 22 }}>Who we work with</p>
             <h2 className="display-sm" style={{ maxWidth: 560, marginBottom: 44 }}>
               Who we build for.
             </h2>

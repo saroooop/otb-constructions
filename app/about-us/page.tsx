@@ -14,11 +14,17 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { title: 'Integrity',      body: 'Transparency and ethical practice in all our business dealings.' },
-  { title: 'Excellence',     body: 'Superior quality on every project.' },
-  { title: 'Innovation',     body: 'Technology and creativity that deliver future-ready solutions.' },
-  { title: 'Sustainability', body: 'Environmentally responsible practices and solutions.' },
-  { title: 'Collaboration',  body: 'Strong partnerships with stakeholders, for shared success.' },
+  { title: 'Integrity',   body: 'We communicate clearly and act ethically in our business dealings.' },
+  { title: 'Quality',     body: 'We check materials and workmanship throughout construction.' },
+  { title: 'Innovation',  body: 'We use technology and practical design to solve project problems.' },
+  {
+    title: 'Environmental responsibility',
+    body: 'We manage environmental impacts and work to reduce site waste.',
+  },
+  {
+    title: 'Collaboration',
+    body: 'We work with clients, consultants, subcontractors and communities throughout delivery.',
+  },
 ];
 
 const more = [
@@ -67,13 +73,14 @@ export default function AboutUsPage() {
 
             <Reveal delay={120}>
               <p className="rule-left" style={{ marginBottom: 26 }}>
-                We work for clients in the government, commercial, industrial and
-                residential markets across South Africa.
+                LKMD Construction works across South Africa.
               </p>
               <p className="lede" style={{ marginBottom: 20 }}>
-                Our range of skills makes us a one-stop shop for building and civil
-                engineering construction, combining technical competence, local
-                knowledge and excellent customer service.
+                We bring specialists in planning, design, engineering and
+                construction together for each project and coordinate their work
+                through to handover. Our portfolio includes schools, housing
+                infrastructure, public buildings, refurbishment and industrial
+                facilities.
               </p>
               <p className="lede" style={{ marginBottom: 30 }}>
                 Our projects include schools, a police station, housing, the
@@ -111,8 +118,8 @@ export default function AboutUsPage() {
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div className="vm-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
             {[
-              { k: 'Our vision',  v: 'To be a recognised leader in engineering and construction, driving sustainable growth and innovation while empowering communities and creating impactful infrastructure.' },
-              { k: 'Our mission', v: 'To provide world-class engineering, construction and management services that are efficient, reliable and environmentally conscious, fostering long-term partnerships built on trust and excellence.' },
+              { k: 'Our vision',  v: 'To be recognised for engineering and construction that serves communities and meets the needs of the people who use it.' },
+              { k: 'Our mission', v: 'To provide reliable engineering, construction and project management services, work responsibly on every site and build long-term relationships with clients and project partners.' },
             ].map((x, i) => (
               <Reveal key={x.k} delay={i * 120}>
                 <div
@@ -138,21 +145,15 @@ export default function AboutUsPage() {
             style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 72, alignItems: 'start' }}
           >
             <Reveal>
-              <p className="eyebrow" style={{ marginBottom: 22 }}>Our approach</p>
-              <h2 className="display-sm">Lasting change, not just a handover.</h2>
+              <p className="eyebrow" style={{ marginBottom: 22 }}>How we work</p>
+              <h2 className="display-sm">How we work.</h2>
             </Reveal>
             <Reveal delay={120}>
-              <p className="lede" style={{ marginBottom: 20 }}>
-                We aim to bring lasting, positive change to the communities we serve
-                through the work we do for our clients. We build long-term
-                relationships with every client, and we manage reputational risk
-                across everything we do, from environmental impact and customer care
-                to health and safety.
-              </p>
               <p className="lede">
-                Team members are assigned to each project according to their knowledge
-                and experience, so every project has the right specialists from the
-                start.
+                We select teams for the technical needs of each project. They
+                coordinate design and construction, manage risks on site and
+                consider how the finished building or infrastructure will be
+                used.
               </p>
             </Reveal>
           </div>
@@ -163,7 +164,7 @@ export default function AboutUsPage() {
       <section style={{ background: brand.color.concrete, padding: '104px 0' }}>
         <div className="container">
           <Reveal>
-            <p className="eyebrow" style={{ marginBottom: 22 }}>Our core values</p>
+            <p className="eyebrow" style={{ marginBottom: 22 }}>Our values</p>
             <h2 className="display-sm" style={{ maxWidth: 560, marginBottom: 46 }}>
               Five commitments, on every project.
             </h2>

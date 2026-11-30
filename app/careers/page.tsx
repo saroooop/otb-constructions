@@ -41,7 +41,7 @@ export default function CareersPage() {
       <PageHero
         eyebrow="Careers"
         title="Build your career with LKMD"
-        lede="We are a multi-disciplinary construction company with projects and offices across South Africa. We are always interested in skilled people who take pride in their work and put safety first."
+        lede="Work alongside architects, engineers, quantity surveyors and construction managers on schools, housing, public buildings and industrial projects across South Africa. Site teams receive safety inductions and regular training."
         image="/lkmd/engineer-orange.jpg"
         video="/video/careers.mp4"
         poster="/posters/careers.jpg"
@@ -52,7 +52,7 @@ export default function CareersPage() {
       <section className="section">
         <div className="container">
           <Reveal>
-            <p className="eyebrow" style={{ marginBottom: 22 }}>Why work with us</p>
+            <p className="eyebrow" style={{ marginBottom: 22 }}>Build your career with LKMD</p>
             <h2 className="display-sm" style={{ maxWidth: 560, marginBottom: 46 }}>
               What you can expect here.
             </h2>
@@ -93,7 +93,7 @@ export default function CareersPage() {
             style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 72, alignItems: 'start' }}
           >
             <Reveal>
-              <p className="eyebrow" style={{ marginBottom: 22 }}>The roles we recruit</p>
+              <p className="eyebrow" style={{ marginBottom: 22 }}>Roles at LKMD</p>
               <h2 className="display-sm">Across every department.</h2>
             </Reveal>
 
@@ -173,6 +173,30 @@ export default function CareersPage() {
               Email your CV
               <ArrowRight size={14} strokeWidth={2.4} />
             </a>
+
+            {/*
+              Added by the copy revision. Recruitment fraud in someone else's
+              name is common enough in this market that saying it plainly is
+              worth more than the space it takes.
+            */}
+            <div
+              style={{
+                marginTop: 40, padding: '24px 28px',
+                background: brand.color.concrete,
+                borderLeft: `4px solid ${brand.color.red}`,
+              }}
+            >
+              <p style={{ fontWeight: 700, marginBottom: 8 }}>
+                Recruitment enquiries are free.
+              </p>
+              <p style={{ fontSize: '0.95rem', color: '#5C6B7A', margin: 0 }}>
+                LKMD does not ask job applicants for payment. Report requests
+                made in our name to{' '}
+                <a href={`mailto:${brand.email}`} style={{ color: brand.color.red, fontWeight: 600 }}>
+                  {brand.email}
+                </a>.
+              </p>
+            </div>
 
             {/* A warning that deserves prominence rather than burying. */}
             <div

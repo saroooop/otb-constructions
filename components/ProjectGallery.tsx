@@ -36,9 +36,11 @@ function small(src: string): string | undefined {
 export default function ProjectGallery({
   images,
   title,
+  heading = 'Photographs',
 }: {
   images: GalleryImage[];
   title: string;
+  heading?: string;
 }) {
   if (images.length === 0) return null;
 
@@ -99,7 +101,7 @@ export default function ProjectGallery({
     <section className="section-sm" aria-label={`Photographs of ${title}`}>
       <div className="container">
         <Reveal>
-          <p className="eyebrow" style={{ marginBottom: 20 }}>Photographs</p>
+          <p className="eyebrow" style={{ marginBottom: 20 }}>{heading}</p>
         </Reveal>
 
         {landscape.length > 0 && (

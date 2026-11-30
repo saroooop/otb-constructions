@@ -180,7 +180,7 @@ export default function Nav() {
             className="btn btn-primary"
             style={{ marginLeft: 14, padding: '13px 22px', fontSize: '0.72rem' }}
           >
-            Start a project
+            Discuss your project
             <ArrowRight size={14} strokeWidth={2.4} />
           </Link>
         </nav>
@@ -268,7 +268,7 @@ export default function Nav() {
           })}
 
           <Link href="/contact" className="btn btn-primary" style={{ marginTop: 26, width: '100%' }}>
-            Start a project
+            Discuss your project
             <ArrowRight size={14} strokeWidth={2.4} />
           </Link>
         </div>
