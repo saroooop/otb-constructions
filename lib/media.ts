@@ -536,17 +536,28 @@ export const projectMedia: Record<string, ProjectMedia> = {
    * through WhatsApp at 1600 px and 1200 px, so they are conformed to the
    * house spec but are softer than the drone work on the other projects.
    *
-   * One frame is deliberately not published: the street elevation carries the
-   * church's own sign board with its telephone numbers, email address and
-   * website. It is the client's building and the client is named on this
-   * page, but their contact details are not ours to publish. Ask before
-   * adding it back.
+   * The street elevation carries the church's own sign board, with its
+   * service times, telephone numbers and website. It was held back at first
+   * — another organisation's contact details are not usually ours to publish
+   * — and the client released it on 4 December: it is the congregation's own
+   * building and the board is cheap advertising for them. It leads the
+   * gallery and is the page's hero, because a warehouse converted into a
+   * church is a story that has to be told from the street.
    */
   'believers-family-church-pretoria-west': {
     galleryHeading: 'The finished church',
     hero: '/projects/believers-family-church-pretoria-west/hero.jpg',
     card: '/projects/believers-family-church-pretoria-west/card.jpg',
     gallery: [
+      {
+        src: '/projects/believers-family-church-pretoria-west/13.jpg',
+        alt: 'The church from the street: a dark industrial shed with a sign '
+          + 'board above a new white entrance canopy, behind a palisade '
+          + 'fence.',
+        caption: 'The building from the street. The industrial shed is the '
+          + 'one that was here before; the white entrance block, canopy and '
+          + 'glazed doors below it are new.',
+      },
       {
         src: '/projects/believers-family-church-pretoria-west/01.jpg',
         alt: 'The main auditorium, rows of seating facing a timber-clad '
