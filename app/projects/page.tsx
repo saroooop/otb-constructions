@@ -25,7 +25,7 @@ export default async function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title="Our projects"
-        lede="Explore LKMD’s work across education, housing, public buildings and industrial facilities. Our portfolio includes new construction, refurbishment and civil works."
+        lede="Schools, housing, a police station, inner-city hostels, an industrial warehouse, a church and private homes: our projects show what we build and how we deliver."
         image="/lkmd/concrete.jpg"
         video="/video/projects.mp4"
         poster="/posters/projects.jpg"

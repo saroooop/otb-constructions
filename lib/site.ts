@@ -28,11 +28,11 @@ export const mainNav = [
     children: [
       { label: 'All Services',                        href: '/services' },
       { label: 'Building Construction',               href: '/services/building-construction' },
-      { label: 'Civil & Structural Engineering',      href: '/services/civil-structural-engineering' },
+      { label: 'Civil Infrastructure Services',       href: '/services/civil-infrastructure-services' },
       { label: 'Refurbishment, Renovation & Maintenance', href: '/services/refurbishment-renovation-maintenance' },
       { label: 'Construction Management',             href: '/services/construction-management' },
       { label: 'Design & Construct',                  href: '/services/design-and-construct' },
-      { label: 'Property Development Support',        href: '/services/property-development-support' },
+      { label: 'Property Development',                href: '/services/property-development' },
       { label: 'Mining Infrastructure',               href: '/mining' },
     ],
   },
@@ -88,18 +88,43 @@ export const home = {
   },
 };
 
-/** Clients. Logo files are still to come; names publish now. */
-/** The seven clients, each with the logo lifted from LKMD's own company
- *  profile. `logo` is optional on purpose: a client without a logo file still
- *  publishes as a name, so the grid never shows a gap or a broken image. */
-export const clients: { name: string; logo?: string }[] = [
-  { name: 'Coega Development Corporation',                     logo: '/clients/coega.png' },
-  { name: 'Development Bank of Southern Africa',               logo: '/clients/dbsa.png' },
-  { name: 'Eastern Cape Development Corporation',              logo: '/clients/ecdc.png' },
-  { name: 'Independent Development Trust',                     logo: '/clients/idt.png' },
-  { name: 'KwaZulu-Natal Department of Health',                logo: '/clients/kzn-health.png' },
-  { name: 'PURCO SA (Purchasing Consortium Southern Africa)',  logo: '/clients/purco.png' },
-  { name: 'The Mvula Trust',                                   logo: '/clients/mvula-trust.png' },
+/**
+ * CLIENTS, AS THE BRIEF WRITES THEM.
+ *
+ * Two groups, names only. The Website Content & Site Map carries a developer
+ * note on this section — "Show as text only, in the two groups below. No
+ * logos." — and the Quality section forbids any other company's logo, name or
+ * metadata anywhere on the site or in its code, with exactly one exception:
+ * the client and contractor names here, as text.
+ *
+ * The seven logo files that used to render here came from LKMD's old company
+ * profile and were never asked for. Five of the names were not LKMD clients
+ * at all. Removed on the client's instruction, 4 December 2026.
+ */
+export const clientGroups: { heading: string; lead: string; names: string[] }[] = [
+  {
+    heading: 'Clients we have delivered for',
+    lead: 'Our construction work has been delivered for clients including:',
+    names: [
+      'Veritas Engineering',
+      'Believers Family Church',
+      'Department of Infrastructure Development',
+      'Development Bank of Southern Africa',
+      'Department of Education',
+      'Department of Human Settlements',
+      'PURCO SA',
+    ],
+  },
+  {
+    heading: 'A reliable partner to main contractors',
+    lead: 'We have carried out works on behalf of main contractors including:',
+    names: [
+      'Temi Construction',
+      'Zaeng Consulting & Construction Engineering',
+      'A&P Civils',
+      'Vumah Management Group',
+    ],
+  },
 ];
 
 export const clientTypes = [
@@ -177,22 +202,25 @@ export const services: Service[] = [
     relatedProjects: [
       'athlone-girls-high-school-johannesburg',
       'saps-ennerdale-police-station-ennerdale',
-      'wk-duplesis-primary-school-boksburg',
-      'new-montic-factory-primary-school-boksburg',
+      'wk-du-plessis-primary-school-springs',
+      'new-montic-factory-primary-school-katlehong',
       'veritas-warehouse-nelspruit',
       'westonaria-borwa-westonaria',
     ],
   },
   {
-    slug: 'civil-structural-engineering',
-    title: 'Civil & Structural Engineering',
+    /* Renamed from 'civil-structural-engineering' / 'Civil & Structural
+     * Engineering' to the name and address the brief's page list gives.
+     * The old address redirects — see `next.config.ts`. */
+    slug: 'civil-infrastructure-services',
+    title: 'Civil Infrastructure Services',
     short:
       'Engineering design, technical reports and civil works for roads, '
       + 'infrastructure and building projects.',
     image: '/lkmd/tower.jpg',
-    pageTitle: 'Civil & Structural Engineering | LKMD Construction',
+    pageTitle: 'Civil Infrastructure Services | LKMD Construction',
     description:
-      'Roads, highways, new routes and infrastructure projects, plus engineering designs, reports and calculations, from LKMD Construction.',
+      'Civil infrastructure services from LKMD Construction: roads, highways, new routes and infrastructure projects, backed by engineering designs, reports and calculations.',
     heading: 'Infrastructure built on sound engineering',
     intro:
       'Our engineers work across a wide range of disciplines on infrastructure and building projects for public and private clients. As a specialist engineering and construction company, we can manage all of a client’s engineering requirements.',
@@ -215,7 +243,10 @@ export const services: Service[] = [
       { src: '/lkmd/road-surfacing.jpg', alt: 'A road crew laying and levelling asphalt behind the paver' },
       { src: '/lkmd/roadworks-verge.jpg', alt: 'Roadworks and verge reinstatement on a rural route' },
     ],
-    relatedProjects: [],
+    relatedProjects: [
+      'five-inner-city-hostels-refurbishment-johannesburg',
+      'veritas-warehouse-nelspruit',
+    ],
   },
   {
     slug: 'refurbishment-renovation-maintenance',
@@ -242,7 +273,11 @@ export const services: Service[] = [
     ],
     note:
       'We offer a one-stop solution, from minor repairs to major engineering works. Clients deal with one team, however large or small the job.',
-    relatedProjects: ['five-inner-city-hostels-refurbishment-johannesburg'],
+    relatedProjects: [
+      'athlone-girls-high-school-johannesburg',
+      'five-inner-city-hostels-refurbishment-johannesburg',
+      'believers-family-church-pretoria-west',
+    ],
   },
   {
     slug: 'construction-management',
@@ -303,13 +338,15 @@ export const services: Service[] = [
     relatedProjects: [],
   },
   {
-    slug: 'property-development-support',
-    title: 'Property Development Support',
+    /* Renamed from 'property-development-support' / 'Property Development
+     * Support' to match the brief's page list. The old address redirects. */
+    slug: 'property-development',
+    title: 'Property Development',
     short:
       'Early technical advice and delivery support for residential and '
       + 'commercial developments.',
     image: '/lkmd/development-mixeduse.jpg',
-    pageTitle: 'Property Development Support | LKMD Construction',
+    pageTitle: 'Property Development | LKMD Construction',
     description:
       'Consulting, engineering and construction support for residential and commercial property developments, from inception to completion.',
     heading: 'Support for your development, from inception to completion',
@@ -334,7 +371,34 @@ export const services: Service[] = [
           { title: 'Management to completion', body: 'Project management through to handover.' },
         ],
       },
+      /* Added from V11. The brief's developer note for this block is explicit:
+       * show these two projects here, and do not name the owners. */
+      {
+        heading: 'Project experience',
+        items: [
+          {
+            title: '4 Bedroom Duplex, Copperleaf Estate — Centurion',
+            body:
+              'Construction of an ultra-modern, upmarket four-bedroom duplex '
+              + 'house in Copperleaf Golf & Country Estate, Centurion, '
+              + 'Gauteng. A private development, completed in 2022. LKMD '
+              + 'handled the entire project, from design through construction '
+              + 'to handover.',
+          },
+          {
+            title: '4 Bedroom Duplex, Century Manor — Centurion',
+            body:
+              'Construction of an ultra-modern, upmarket four-bedroom duplex '
+              + 'house in Century Manor Estate, Irene, Centurion, Gauteng. A '
+              + 'private development, completed in 2023. LKMD handled the '
+              + 'entire project, from design through construction to handover.',
+          },
+        ],
+      },
     ],
+    note:
+      'We have built ultra-modern, upmarket homes for private clients in '
+      + 'secure residential estates in Centurion.',
     relatedProjects: [],
   },
 ];
@@ -367,20 +431,18 @@ export const projects: Project[] = [
     sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
     onHome: true,
     summary:
-      'LKMD refurbished and expanded this public secondary school in '
-      + 'Observatory, Johannesburg. We carried out the works on behalf of '
-      + 'Temi Construction for a project commissioned by the Gauteng '
-      + 'Department of Infrastructure Development.',
+      'LKMD Construction refurbished existing buildings and built new '
+      + 'facilities at Athlone Girls High School in Johannesburg, Gauteng.',
     image: '/lkmd/concrete.jpg',
   },
   {
     slug: 'five-inner-city-hostels-refurbishment-johannesburg',
     title: 'Five Inner City Hostels Refurbishment', town: 'Johannesburg', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Refurbishment, Renovation & Maintenance',
-    serviceSlug: 'refurbishment-renovation-maintenance', onHome: true,
+    serviceSlug: 'refurbishment-renovation-maintenance', onHome: false,
     summary:
-      'LKMD refurbished five inner-city hostels in Johannesburg, Gauteng. '
-      + 'This project is part of our Housing & Human Settlements portfolio.',
+      'LKMD Construction is refurbishing five inner-city hostels in '
+      + 'Johannesburg for the Gauteng Department of Human Settlements.',
     image: '/lkmd/highrise.jpg',
   },
   {
@@ -389,28 +451,32 @@ export const projects: Project[] = [
     sector: 'Government & Public Buildings', service: 'Building Construction',
     serviceSlug: 'building-construction', onHome: true,
     summary:
-      'LKMD constructed the South African Police Service station in '
-      + 'Ennerdale, Gauteng. The project gallery shows the public entrance, '
-      + 'community service centre, internal courtyard and vehicle yard.',
+      'LKMD Construction is building a new police station for the South '
+      + 'African Police Service in Ennerdale, Gauteng.',
     image: '/lkmd/skybridge.jpg',
   },
   {
-    slug: 'wk-duplesis-primary-school-boksburg',
-    title: 'WK Duplesis Primary School', town: 'Boksburg', province: 'Gauteng',
-    sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
-    onHome: true,
-    summary:
-      'LKMD constructed WK Duplesis Primary School in Boksburg, Gauteng. ',
-    image: '/lkmd/site-team.jpg',
-  },
-  {
-    slug: 'new-montic-factory-primary-school-boksburg',
-    title: 'New Montic Factory Primary School', town: 'Boksburg', province: 'Gauteng',
+    /* Springs, not Boksburg, and "du Plessis" in full: both corrected from
+     * Website Content & Site Map V11, 3 December 2026. The old address
+     * redirects — see `next.config.ts`. */
+    slug: 'wk-du-plessis-primary-school-springs',
+    title: 'WK du Plessis Primary School', town: 'Springs', province: 'Gauteng',
     sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
     onHome: false,
     summary:
-      'LKMD constructed New Montic Factory Primary School in Boksburg, '
-      + 'Gauteng.',
+      'LKMD Construction built WK du Plessis Primary School, a new school '
+      + 'in Springs, Gauteng.',
+    image: '/lkmd/site-team.jpg',
+  },
+  {
+    /* Katlehong, not Boksburg — V11, and it matches the tender record. */
+    slug: 'new-montic-factory-primary-school-katlehong',
+    title: 'New Montic Factory Primary School', town: 'Katlehong', province: 'Gauteng',
+    sector: 'Education', service: 'Building Construction', serviceSlug: 'building-construction',
+    onHome: false,
+    summary:
+      'LKMD Construction is building New Montic Factory Primary School, a '
+      + 'new school in Katlehong, Gauteng.',
     image: '/lkmd/engineers-laptop.jpg',
   },
   {
@@ -419,13 +485,18 @@ export const projects: Project[] = [
     sector: 'Industrial & Commercial', service: 'Building Construction',
     serviceSlug: 'building-construction', onHome: true,
     summary:
-      'LKMD constructed the Veritas Warehouse in Nelspruit, Mpumalanga. The '
-      + 'project gallery documents the installation of the steel roof '
-      + 'structure, the concrete mezzanine and the in-situ concrete '
-      + 'staircase.',
+      'LKMD Construction is building a new warehouse for Veritas '
+      + 'Engineering in Nelspruit, Mpumalanga.',
     image: '/lkmd/tower.jpg',
   },
   {
+    /* V11 still calls this one "Mega City Housing – Randfontein". We publish
+     * it as Westonaria Borwa on the client's own decision of 29 November,
+     * because the media folder LKMD supplied is WESTERN MEGA-RDP-SITE and the
+     * Randfontein "Mega City" is a different, abandoned development. The
+     * summary stays as corrected against the photographs; V11's key facts
+     * (client, role, years, status) are published on the page. The name is
+     * still with Shola to confirm. */
     slug: 'westonaria-borwa-westonaria',
     title: 'Westonaria Borwa', town: 'Westonaria', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Building Construction',
@@ -438,13 +509,48 @@ export const projects: Project[] = [
       + 'beds.',
     image: '/lkmd/crane-sunset.jpg',
   },
+  {
+    slug: 'believers-family-church-pretoria-west',
+    title: 'Believers Family Church', town: 'Pretoria West', province: 'Gauteng',
+    sector: 'Community & Religious', service: 'Refurbishment, Renovation & Maintenance',
+    serviceSlug: 'refurbishment-renovation-maintenance', onHome: true,
+    summary:
+      'LKMD Construction converted an existing industrial warehouse in '
+      + 'Pretoria West into an ultra-modern church for Believers Family '
+      + 'Church.',
+    image: '/lkmd/refurb-interior.jpg',
+  },
+  {
+    /* Both duplexes are private developments. The brief's developer note is
+     * explicit: do not name the owners. "Private client" is the client. */
+    slug: 'four-bedroom-duplex-copperleaf-estate-centurion',
+    title: '4 Bedroom Duplex, Copperleaf Estate', town: 'Centurion', province: 'Gauteng',
+    sector: 'Residential (private)', service: 'Property Development',
+    serviceSlug: 'property-development', onHome: true,
+    summary:
+      'LKMD Construction designed and built an ultra-modern, upmarket '
+      + 'four-bedroom duplex house in Copperleaf Golf & Country Estate, '
+      + 'Centurion.',
+    image: '/lkmd/development-mixeduse.jpg',
+  },
+  {
+    slug: 'four-bedroom-duplex-century-manor-centurion',
+    title: '4 Bedroom Duplex, Century Manor', town: 'Centurion', province: 'Gauteng',
+    sector: 'Residential (private)', service: 'Property Development',
+    serviceSlug: 'property-development', onHome: false,
+    summary:
+      'LKMD Construction designed and built an ultra-modern, upmarket '
+      + 'four-bedroom duplex house in Century Manor Estate, Irene, '
+      + 'Centurion.',
+    image: '/lkmd/development-handover.jpg',
+  },
 ];
 
 /* ── Enquiry form ─────────────────────────────────────────── */
 export const enquiryTypes = [
   'A new construction project',
   'Refurbishment, repairs or maintenance',
-  'Property development support',
+  'Property development',
   'Supplying or subcontracting',
   'Something else',
 ];

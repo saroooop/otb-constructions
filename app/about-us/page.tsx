@@ -84,9 +84,11 @@ export default function AboutUsPage() {
               </p>
               <p className="lede" style={{ marginBottom: 30 }}>
                 Our projects include schools, a police station, housing, the
-                refurbishment of inner-city hostels and an industrial warehouse, in
-                Gauteng and Mpumalanga. We have offices in Centurion, Cape Town,
-                Durban and East London.
+                refurbishment of inner-city hostels, an industrial warehouse, a
+                church and private homes, in Gauteng and Mpumalanga. Our African
+                head office is in Centurion and our European head office in
+                Chelmsford, with regional offices in Cape Town, Durban, East
+                London and Lagos.
               </p>
               <Link href="/services" className="btn btn-outline">
                 Explore our services

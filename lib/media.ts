@@ -529,6 +529,207 @@ export const projectMedia: Record<string, ProjectMedia> = {
       },
     ],
   },
+  /*
+   * Believers Family Church, Pretoria West — LKMD's own photographs of the
+   * finished conversion, supplied 4 December 2026 with Website Content & Site
+   * Map V11. Three frames came off a phone at full size; the rest arrived
+   * through WhatsApp at 1600 px and 1200 px, so they are conformed to the
+   * house spec but are softer than the drone work on the other projects.
+   *
+   * One frame is deliberately not published: the street elevation carries the
+   * church's own sign board with its telephone numbers, email address and
+   * website. It is the client's building and the client is named on this
+   * page, but their contact details are not ours to publish. Ask before
+   * adding it back.
+   */
+  'believers-family-church-pretoria-west': {
+    galleryHeading: 'The finished church',
+    hero: '/projects/believers-family-church-pretoria-west/hero.jpg',
+    card: '/projects/believers-family-church-pretoria-west/card.jpg',
+    gallery: [
+      {
+        src: '/projects/believers-family-church-pretoria-west/01.jpg',
+        alt: 'The main auditorium, rows of seating facing a timber-clad '
+          + 'platform wall under a lined ceiling.',
+        caption: 'The warehouse volume as it reads now: the roof lined and '
+          + 'insulated, lighting set out on a grid, and the structure left '
+          + 'clear so the full span serves the congregation.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/02.jpg',
+        alt: 'The auditorium from the side aisle, seating and windows '
+          + 'running the length of the hall.',
+        caption: 'The same hall from the side aisle. The windows along the '
+          + 'flank were kept and reglazed, so the room is daylit rather than '
+          + 'lit only from the ceiling.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/03.jpg',
+        alt: 'The raised platform at the front of the auditorium being '
+          + 'carpeted in red.',
+        caption: 'The raised platform being carpeted in the last weeks before '
+          + 'handover, with the timber-clad wall above it already finished.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/04.jpg',
+        alt: 'A carpeted office with a desk, visitor chairs and a sofa.',
+        caption: 'One of the new offices built into the converted building.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/05.jpg',
+        alt: 'The boardroom, with a timber table and leather chairs.',
+        caption: 'The new boardroom, part of the office accommodation added '
+          + 'alongside the worship hall.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/06.jpg',
+        alt: 'A glazed screen set on a low plastered wall, with steps up to '
+          + 'a doorway.',
+        caption: 'A glazed screen on a low wall divides the new accommodation '
+          + 'from the hall without closing off the light.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/07.jpg',
+        alt: 'New ablutions: a urinal and two wall-hung basins against '
+          + 'marble-effect tiling, with mirrors above.',
+        caption: 'New ablution facilities, tiled floor to ceiling so the '
+          + 'surfaces can be cleaned down after a full congregation.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/08.jpg',
+        alt: 'A run of twin basins under a long mirror, with a doorway '
+          + 'through to the lobby.',
+        caption: 'The ablution lobby, with the basin run set away from the '
+          + 'cubicles to keep people moving through.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/09.jpg',
+        alt: 'A vessel basin on a vanity unit below a framed mirror.',
+        caption: 'A vanity in one of the private washrooms serving the '
+          + 'offices.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/10.jpg',
+        alt: 'A corner shower enclosure with a black shower panel.',
+        caption: 'A shower in the staff facilities, plumbed in as part of the '
+          + 'new wet services.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/11.jpg',
+        alt: 'A wall-hung WC with a hand shower, in a fully tiled cubicle.',
+        caption: 'Wall-hung sanitaryware throughout, which leaves the floor '
+          + 'clear to wash down.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/12.jpg',
+        alt: 'Air-conditioning condensers mounted on the profiled cladding '
+          + 'outside, above louvred windows.',
+        caption: 'The industrial envelope kept and worked with: condensers '
+          + 'and louvred windows fixed back to the original profiled '
+          + 'cladding rather than a new skin.',
+        portrait: true,
+      },
+    ],
+  },
+
+  /*
+   * 4 Bedroom Duplex, Copperleaf Estate — twelve frames supplied by LKMD on
+   * 4 December 2026, in the folder they named "Development - Copperleaf".
+   * They arrived through WhatsApp at 1496x844, so they are the softest set on
+   * the site; the originals are worth asking for. The owners are not named,
+   * and no neighbouring house is identifiable in any frame.
+   */
+  'four-bedroom-duplex-copperleaf-estate-centurion': {
+    galleryHeading: 'The completed home',
+    hero: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/hero.jpg',
+    card: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/card.jpg',
+    gallery: [
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/01.jpg',
+        alt: 'The finished house from the street: a double-storey duplex with '
+          + 'white and charcoal elevations and a paved driveway.',
+        caption: 'The completed house from the street, handed over in 2022.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/02.jpg',
+        alt: 'The upper storey and a stone-clad chimney against the sky.',
+        caption: 'The stone-clad chimney runs the full height of the '
+          + 'elevation and carries the braai flue behind it.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/03.jpg',
+        alt: 'The house from the side, showing the charcoal plaster, the '
+          + 'stone chimney and the first-floor windows.',
+        caption: 'The side elevation, where the charcoal plaster and the '
+          + 'stone cladding meet the white upper storey.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/04.jpg',
+        alt: 'The kitchen: white gloss units, a dark tiled splashback, a '
+          + 'peninsula and pendant lights.',
+        caption: 'The kitchen, with the peninsula set to keep the working '
+          + 'run clear of the route through to the living space.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/05.jpg',
+        alt: 'The scullery, an L-shaped dark worktop with overhead cupboards '
+          + 'and a window to a side courtyard.',
+        caption: 'The scullery behind the kitchen, so the appliances and the '
+          + 'washing-up sit out of the main room.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/06.jpg',
+        alt: 'The open-plan living and dining area, with stacking glazed '
+          + 'doors onto the garden.',
+        caption: 'The living and dining space opens onto the garden through '
+          + 'stacking doors, so the two run as one in summer.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/07.jpg',
+        alt: 'A covered patio with a built-in stone-clad braai and folding '
+          + 'doors onto a paved courtyard and lawn.',
+        caption: 'The covered patio and built-in braai, enclosed by folding '
+          + 'doors so it works through the year.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/08.jpg',
+        alt: 'A bedroom with fitted white wardrobes and a door through to an '
+          + 'en-suite.',
+        caption: 'A bedroom with its wardrobes built in and the en-suite '
+          + 'through the far door.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/09.jpg',
+        alt: 'Fitted wardrobes along a bedroom wall, with a window onto the '
+          + 'estate.',
+        caption: 'Joinery fitted wall to wall, which is how the duplex holds '
+          + 'four bedrooms without losing floor space.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/10.jpg',
+        alt: 'A bathroom with a twin vanity under a wide mirror.',
+        caption: 'The family bathroom, with a twin vanity.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/11.jpg',
+        alt: 'A freestanding bath beside a glazed shower enclosure.',
+        caption: 'The main en-suite: a freestanding bath beside the shower, '
+          + 'both served off the same wet wall.',
+        portrait: true,
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/12.jpg',
+        alt: 'The garage inside, with a sectional door and its motor.',
+        caption: 'The garage, finished and fitted with an automated sectional '
+          + 'door.',
+      },
+    ],
+  },
 };
 
 export function getProjectMedia(slug: string): ProjectMedia | undefined {

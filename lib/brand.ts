@@ -111,13 +111,18 @@ export const brand = {
   ],
 
   /**
-   * Registrations. Every one is "[To be supplied]" in the brief, and the
-   * brief is explicit that no placeholder text may appear on the live site —
-   * so these render only once they hold a value.
+   * Registrations.
+   *
+   * CIDB and B-BBEE are LKMD's own written statement: the Website Content &
+   * Site Map gives them in three places — the Home trust bar, the footer
+   * registration line and the About Us Registrations block — and V11 leaves
+   * them unchanged. The rest are still "[To be supplied]", and the brief is
+   * explicit that no placeholder text may appear on the live site, so each
+   * one renders only once it holds a value.
    */
   registrations: {
-    cidb:      '' as string,
-    bbbee:     '' as string,
+    cidb:      '6CE · 6EB · 6GB PE' as string,
+    bbbee:     'Registered' as string,
     nhbrc:     '' as string,
     companyNo: '' as string,
     vatNo:     '' as string,
