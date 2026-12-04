@@ -71,7 +71,12 @@ export const brand = {
       label: 'Centurion',
       role: 'African Head Office',
       country: 'South Africa',
-      lines: ['153 Panorama Road', 'Rooihuiskraal Ext 6', 'Centurion, 0157'],
+      /* V11 (3 Dec 2026) gives a different street address for the head
+       * office than the 22 Nov brief this site was built from: 4 Estcourt
+       * Avenue, Wierdapark, where it used to say 153 Panorama Road,
+       * Rooihuiskraal Ext 6. V11 is the client's current document, so it
+       * wins — but it is an address, so it is flagged for confirmation. */
+      lines: ['4 Estcourt Avenue', 'Wierdapark', 'Centurion, 0157'],
     },
     {
       id: 'united-kingdom',
