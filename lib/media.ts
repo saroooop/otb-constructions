@@ -535,13 +535,20 @@ export const projectMedia: Record<string, ProjectMedia> = {
    * through WhatsApp at 1600 px and 1200 px, so they are conformed to the
    * house spec but are softer than the drone work on the other projects.
    *
-   * The street elevation carries the church's own sign board, with its
-   * service times, telephone numbers and website. It was held back at first
-   * — another organisation's contact details are not usually ours to publish
-   * — and the client released it on 4 December: it is the congregation's own
-   * building and the board is cheap advertising for them. It leads the
-   * gallery and is the page's hero, because a warehouse converted into a
-   * church is a story that has to be told from the street.
+   * The street elevation is the page's hero and leads the gallery, because a
+   * warehouse converted into a church is a story that has to be told from
+   * the street. It had a history before it got there: the frame carries the
+   * church's own sign board, with service times, two telephone numbers, an
+   * email address and a website, so it was held back at first; the client
+   * released it on 4 December as cheap advertising for the congregation;
+   * and on 7 December LKMD asked for the board to come off.
+   *
+   * So it has been taken out rather than blacked out. The cladding behind it
+   * is reconstructed from the wall's own rib texture and its shading above
+   * and below the board, which is why the gable reads as continuous
+   * sheeting. A black rectangle was the literal request and was rejected on
+   * sight — it looks like censorship on a marketing page. The original
+   * plate is kept outside the repo with the rest of the masters.
    */
   'believers-family-church-pretoria-west': {
     galleryHeading: 'The finished church',
@@ -550,9 +557,8 @@ export const projectMedia: Record<string, ProjectMedia> = {
     gallery: [
       {
         src: '/projects/believers-family-church-pretoria-west/13.jpg',
-        alt: 'The church from the street: a dark industrial shed with a sign '
-          + 'board above a new white entrance canopy, behind a palisade '
-          + 'fence.',
+        alt: 'The church from the street: a dark industrial shed above a new '
+          + 'white entrance block and canopy, behind a palisade fence.',
         caption: 'The building from the street. The industrial shed is the '
           + 'one that was here before; the white entrance block, canopy and '
           + 'glazed doors below it are new.',
