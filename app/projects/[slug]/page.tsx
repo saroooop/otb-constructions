@@ -7,7 +7,7 @@ import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
 import ProjectGallery from '@/components/ProjectGallery';
 import InlineFilm from '@/components/InlineFilm';
-import { services } from '@/lib/site';
+import { services, projectLabel } from '@/lib/site';
 import { getProjects, getProject } from '@/lib/db';
 import { getProjectMedia } from '@/lib/media';
 import { getProjectDetail } from '@/lib/projectDetail';
@@ -27,7 +27,7 @@ export async function generateMetadata(
   const p = await getProject(slug);
   if (!p) return {};
   return {
-    title: `${p.title} – ${p.town} | LKMD Construction`,
+    title: `${projectLabel(p.title, p.town)} | LKMD Construction`,
     description: p.summary,
   };
 }
@@ -89,7 +89,7 @@ export default async function ProjectPage(
           construction footage. */}
       <PageHero
         eyebrow="Project"
-        title={`${project.title} – ${project.town}`}
+        title={projectLabel(project.title, project.town)}
         lede={project.summary}
         image={media?.hero ?? project.image}
         video={media ? media.film?.src : '/video/projects.mp4'}

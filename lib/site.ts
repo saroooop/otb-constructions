@@ -205,7 +205,7 @@ export const services: Service[] = [
       'wk-du-plessis-primary-school-springs',
       'new-montic-factory-primary-school-katlehong',
       'veritas-warehouse-nelspruit',
-      'westonaria-borwa-westonaria',
+      'western-mega-project-top-structures-westonaria',
     ],
   },
   {
@@ -424,6 +424,19 @@ export type Project = {
   image: string;
 };
 
+/**
+ * How a project's name and its town read together, on a card, in an `h1`,
+ * in a page title and in alt text.
+ *
+ * The brief's own convention is “<name> – <town>”, and that is what this
+ * returns. One project's name carries a dash of its own — “Western Mega
+ * Project – Top Structures” — and a second dash behind it reads as a list
+ * rather than as a place, so a name that already has one takes a comma.
+ */
+export function projectLabel(title: string, town: string): string {
+  return title.includes('–') ? `${title}, ${town}` : `${title} – ${town}`;
+}
+
 export const projects: Project[] = [
   {
     slug: 'athlone-girls-high-school-johannesburg',
@@ -490,23 +503,26 @@ export const projects: Project[] = [
     image: '/lkmd/tower.jpg',
   },
   {
-    /* V11 still calls this one "Mega City Housing – Randfontein". We publish
-     * it as Westonaria Borwa on the client's own decision of 29 November,
-     * because the media folder LKMD supplied is WESTERN MEGA-RDP-SITE and the
-     * Randfontein "Mega City" is a different, abandoned development. The
-     * summary stays as corrected against the photographs; V11's key facts
-     * (client, role, years, status) are published on the page. The name is
-     * still with Shola to confirm. */
-    slug: 'westonaria-borwa-westonaria',
-    title: 'Westonaria Borwa', town: 'Westonaria', province: 'Gauteng',
+    /* The name has moved twice. The brief called it "Mega City Housing –
+     * Randfontein", which was a different and abandoned development; it was
+     * published as "Westonaria Borwa" from 29 November while LKMD were asked
+     * what the project is actually called. Shola answered on 7 December:
+     * **Western Mega Project – Top Structures**, and that is the name here.
+     * Both earlier addresses redirect — see `next.config.ts`.
+     *
+     * "Top structures" is the human-settlements term for the houses
+     * themselves, as against the bulk and internal services beneath them, so
+     * the project's own name states the package LKMD hold. The photographs
+     * are of that work at its early stages. */
+    slug: 'western-mega-project-top-structures-westonaria',
+    title: 'Western Mega Project – Top Structures', town: 'Westonaria', province: 'Gauteng',
     sector: 'Housing & Human Settlements', service: 'Building Construction',
     serviceSlug: 'building-construction', onHome: true,
     summary:
-      'LKMD’s scope at the Westonaria Borwa housing development in Gauteng '
-      + 'covers earthworks, platform preparation and foundations. The project '
-      + 'gallery shows platform compaction, excavation of foundation '
-      + 'trenches, placement of reinforcement and casting of concrete surface '
-      + 'beds.',
+      'LKMD Construction is building the top structures for the Western Mega '
+      + 'Project housing development in Westonaria, Gauteng. The gallery '
+      + 'shows the work so far: platform compaction, foundation trenches, '
+      + 'reinforcement and concrete surface beds.',
     image: '/lkmd/crane-sunset.jpg',
   },
   {

@@ -28,6 +28,15 @@ const nextConfig: NextConfig = {
       // Katlehong, not Boksburg.
       { source: '/projects/wk-duplesis-primary-school-boksburg',        destination: '/projects/wk-du-plessis-primary-school-springs',        permanent: true },
       { source: '/projects/new-montic-factory-primary-school-boksburg', destination: '/projects/new-montic-factory-primary-school-katlehong', permanent: true },
+
+      // Project 7 has carried three names. The brief's "Mega City Housing –
+      // Randfontein" was a different, abandoned development; "Westonaria
+      // Borwa" was our holding name from 29 November while LKMD were asked;
+      // LKMD gave the real one on 7 December 2026. Both earlier addresses
+      // redirect, including the brief's, which was live when the domain
+      // went up.
+      { source: '/projects/mega-city-housing-randfontein', destination: '/projects/western-mega-project-top-structures-westonaria', permanent: true },
+      { source: '/projects/westonaria-borwa-westonaria',   destination: '/projects/western-mega-project-top-structures-westonaria', permanent: true },
     ];
   },
 };

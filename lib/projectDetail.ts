@@ -235,14 +235,15 @@ export const projectDetail: Record<string, ProjectDetail> = {
   },
 
   /*
-   * V11 writes this one up as “Mega City Housing – Randfontein”. We publish
-   * it as Westonaria Borwa, on the client's decision of 29 November, so the
-   * key facts below are V11's with the Randfontein wording left out rather
-   * than moved onto a different town: the client, the role, the years and the
-   * status are properties of the work and hold under either name. The naming
-   * is still with Shola to settle.
+   * V11 writes this one up as “Mega City Housing – Randfontein”. LKMD
+   * settled the name on 7 December 2026: “Western Mega Project – Top
+   * Structures”. The key facts below are V11's own — the client, the role,
+   * the years and the status are properties of the work and hold under any
+   * of the three names it has been given. Shola also confirmed the Vumah
+   * arrangement: Vumah were appointed to part of the project in 2026 and
+   * LKMD execute it, which is what “Our role” says.
    */
-  'westonaria-borwa-westonaria': {
+  'western-mega-project-top-structures-westonaria': {
     client: 'Gauteng Department of Human Settlements',
     location: 'Westonaria, Gauteng',
     services: 'Building Construction',
