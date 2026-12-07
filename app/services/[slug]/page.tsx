@@ -10,6 +10,16 @@ import { getProjects } from '@/lib/db';
 import { brand } from '@/lib/brand';
 import { plateSrcSet } from '@/lib/media';
 
+/**
+ * The related-projects strip on this page is read from the database, so the
+ * page has to be revalidated like the ones that list projects directly. It
+ * was fully static until 7 December, which meant a project renamed in
+ * Supabase kept its old name here until somebody happened to deploy — found
+ * when "Westonaria Borwa" survived on Building Construction after every
+ * other page had moved on.
+ */
+export const revalidate = 60;
+
 /** One page per service, generated from lib/site.ts so the six stay in step. */
 export function generateStaticParams() {
   return services.map(s => ({ slug: s.slug }));
