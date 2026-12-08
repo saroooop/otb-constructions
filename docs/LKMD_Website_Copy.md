@@ -290,11 +290,11 @@ LKMD constructed the Veritas Warehouse in Nelspruit, Mpumalanga. The project gal
 
 Gallery heading **Warehouse construction**.
 
-## Westonaria Borwa · /projects/westonaria-borwa-westonaria
+## Western Mega Project – Top Structures · /projects/western-mega-project-top-structures-westonaria
 
-### Earthworks and foundations at Westonaria Borwa
+### Top structures at the Western Mega Project
 
-LKMD’s scope at the Westonaria Borwa housing development in Gauteng covers earthworks, platform preparation and foundations. The project gallery shows platform compaction, excavation of foundation trenches, placement of reinforcement and casting of concrete surface beds.
+LKMD Construction is building the top structures for the Western Mega Project housing development in Westonaria, Gauteng. The gallery shows the work so far: platform compaction, foundation trenches, reinforcement and concrete surface beds.
 
 Gallery heading **Platform and foundation works**. Confirm the current status before adding a status label.
 

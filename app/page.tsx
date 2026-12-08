@@ -4,7 +4,7 @@ import { ArrowRight, ArrowDown, HardHat, ShieldCheck, Users, Building2 } from 'l
 import HeroMedia from '@/components/HeroMedia';
 import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
-import { home, services, clients } from '@/lib/site';
+import { home, services, clientGroups, projectLabel } from '@/lib/site';
 import { getProjects } from '@/lib/db';
 import { brand } from '@/lib/brand';
 import { plateSrcSet } from '@/lib/media';
@@ -314,11 +314,11 @@ export default async function HomePage() {
               <Reveal key={p.slug} delay={(i % 3) * 90}>
                 <Link href={`/projects/${p.slug}`} className="tile" style={{ height: '100%' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} srcSet={plateSrcSet(p.image)} sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={`${p.title} – ${p.town}`} loading="lazy" decoding="async" />
+                  <img src={p.image} srcSet={plateSrcSet(p.image)} sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={projectLabel(p.title, p.town)} loading="lazy" decoding="async" />
                   <span className="tile-body">
                     <span className="tile-rule" style={{ display: 'block' }} />
                     <span className="tile-title" style={{ display: 'block' }}>
-                      {p.title} – {p.town}
+                      {projectLabel(p.title, p.town)}
                     </span>
                     <span className="tile-sub" style={{ display: 'block' }}>
                       {p.province} · {p.sector}
@@ -394,49 +394,96 @@ export default async function HomePage() {
             </h2>
           </Reveal>
 
-          {/* Logos come from LKMD's own company profile. The name stays
-              underneath each one rather than being replaced by it: several of
-              these marks are wordless or abbreviated, and a visitor should not
-              have to recognise a logo to know who the client is. A client
-              without a logo file simply publishes as a name. */}
-          <div
-            className="client-grid"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}
-          >
-            {clients.map((c, i) => (
-              <Reveal key={c.name} delay={(i % 4) * 70}>
-                <div
+          {/* Names only, in the brief's two groups, each group rolling.
+              The tiles are the same concrete tiles this section always used —
+              only the logos are gone and the row moves. The track holds the
+              names twice so the loop has no seam; the second copy is hidden
+              from assistive technology. A visitor who asks for reduced motion
+              gets the row wrapped and still, which is how the hero film
+              behaves too. */}
+          {clientGroups.map((g, gi) => (
+            <Reveal key={g.heading} delay={gi * 90}>
+              <div style={{ marginBottom: gi === 0 ? 40 : 0 }}>
+                <p
                   style={{
-                    background: brand.color.concrete, padding: '26px 24px 22px',
-                    height: '100%', display: 'flex', flexDirection: 'column',
-                    alignItems: 'flex-start', justifyContent: 'space-between', gap: 18,
-                    borderTop: `3px solid ${brand.color.line}`,
+                    fontSize: '0.95rem', fontWeight: 600, color: brand.color.ink,
+                    marginBottom: 6,
                   }}
                 >
-                  {c.logo && (
-                    <div style={{ height: 54, display: 'flex', alignItems: 'center' }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={c.logo}
-                        alt={`${c.name} logo`}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ maxHeight: 54, maxWidth: 190, width: 'auto', height: 'auto', objectFit: 'contain' }}
-                      />
-                    </div>
-                  )}
-                  <span style={{ fontSize: '0.84rem', color: '#2A3B4C', fontWeight: 500, lineHeight: 1.5 }}>
-                    {c.name}
-                  </span>
+                  {g.heading}
+                </p>
+                <p style={{ fontSize: '0.92rem', color: '#5C6B7A', marginBottom: 20 }}>
+                  {g.lead}
+                </p>
+
+                <div className="client-rail">
+                  <div
+                    className="client-track"
+                    style={{ animationDuration: `${g.names.length * 6}s` }}
+                  >
+                    {[0, 1].map(copy => (
+                      <div
+                        key={copy}
+                        className="client-run"
+                        aria-hidden={copy === 1 ? true : undefined}
+                      >
+                        {g.names.map(name => (
+                          <div key={name} className="client-tile">
+                            <span
+                              style={{
+                                fontSize: '0.84rem', color: '#2A3B4C',
+                                fontWeight: 500, lineHeight: 1.5,
+                              }}
+                            >
+                              {name}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
 
         <style>{`
-          @media (max-width: 1024px) { .client-grid { grid-template-columns: 1fr 1fr !important; } }
-          @media (max-width: 560px)  { .client-grid { grid-template-columns: 1fr !important; } }
+          /* The names fade out at both ends rather than being sliced
+             mid-word, which is what makes a clipped row read as a rail that
+             is moving instead of a layout that has broken. */
+          .client-rail {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+          }
+          .client-track {
+            display: flex; width: max-content;
+            animation-name: client-roll;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+          }
+          .client-rail:hover .client-track,
+          .client-rail:focus-within .client-track { animation-play-state: paused; }
+          .client-run { display: flex; }
+          .client-tile {
+            background: ${brand.color.concrete};
+            border-top: 3px solid ${brand.color.line};
+            padding: 26px 24px 22px;
+            margin-right: 4px;
+            min-width: 248px;
+            display: flex; align-items: flex-end;
+          }
+          @keyframes client-roll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .client-track { animation: none; width: 100%; flex-wrap: wrap; }
+            .client-run:last-child { display: none; }
+            .client-run { flex-wrap: wrap; gap: 4px; }
+            .client-tile { margin-right: 0; flex: 1 1 248px; }
+          }
         `}</style>
       </section>
 

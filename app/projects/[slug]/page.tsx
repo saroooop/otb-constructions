@@ -7,7 +7,7 @@ import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
 import ProjectGallery from '@/components/ProjectGallery';
 import InlineFilm from '@/components/InlineFilm';
-import { services } from '@/lib/site';
+import { services, projectLabel } from '@/lib/site';
 import { getProjects, getProject } from '@/lib/db';
 import { getProjectMedia } from '@/lib/media';
 import { getProjectDetail } from '@/lib/projectDetail';
@@ -27,7 +27,7 @@ export async function generateMetadata(
   const p = await getProject(slug);
   if (!p) return {};
   return {
-    title: `${p.title} – ${p.town} | LKMD Construction`,
+    title: `${projectLabel(p.title, p.town)} | LKMD Construction`,
     description: p.summary,
   };
 }
@@ -68,6 +68,7 @@ export default async function ProjectPage(
    */
   const facts = ([
     { k: 'Client',   v: detail?.client ?? '' },
+    { k: 'Implementing agent', v: detail?.implementingAgent ?? '' },
     {
       k: 'Location',
       // The brief's own location line where it is more precise than the town.
@@ -82,13 +83,17 @@ export default async function ProjectPage(
 
   return (
     <>
+      {/* The stock projects film is a fallback for a project with no
+          photography of its own. A project that HAS its own photographs but no
+          film must not play it: it would cover LKMD own building with generic
+          construction footage. */}
       <PageHero
         eyebrow="Project"
-        title={`${project.title} – ${project.town}`}
+        title={projectLabel(project.title, project.town)}
         lede={project.summary}
         image={media?.hero ?? project.image}
-        video={media?.film?.src ?? '/video/projects.mp4'}
-        poster={media?.film?.poster ?? '/posters/projects.jpg'}
+        video={media ? media.film?.src : '/video/projects.mp4'}
+        poster={media ? media.film?.poster : '/posters/projects.jpg'}
         position="center 45%"
       />
 

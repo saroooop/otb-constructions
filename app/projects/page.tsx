@@ -5,6 +5,7 @@ import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
 import { getProjects } from '@/lib/db';
 import { brand } from '@/lib/brand';
+import { projectLabel } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Our Projects | LKMD Construction',
@@ -25,7 +26,7 @@ export default async function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title="Our projects"
-        lede="Explore LKMD’s work across education, housing, public buildings and industrial facilities. Our portfolio includes new construction, refurbishment and civil works."
+        lede="Schools, housing, a police station, inner-city hostels, an industrial warehouse, a church and private homes: our projects show what we build and how we deliver."
         image="/lkmd/concrete.jpg"
         video="/video/projects.mp4"
         poster="/posters/projects.jpg"
@@ -72,7 +73,7 @@ export default async function ProjectsPage() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={p.image}
-                        alt={`${p.title} – ${p.town}`}
+                        alt={projectLabel(p.title, p.town)}
                         loading="lazy"
                         decoding="async"
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -93,7 +94,7 @@ export default async function ProjectsPage() {
                         {p.sector}
                       </p>
                       <h2 style={{ fontSize: '1.12rem', marginBottom: 10, lineHeight: 1.3 }}>
-                        {p.title} – {p.town}
+                        {projectLabel(p.title, p.town)}
                       </h2>
                       <p style={{ fontSize: '0.84rem', color: '#8A99A8' }}>
                         {p.province} · {p.service}

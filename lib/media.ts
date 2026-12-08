@@ -409,123 +409,340 @@ export const projectMedia: Record<string, ProjectMedia> = {
   },
 
   /*
-   * Westonaria Borwa. Published as "Mega City Housing - Randfontein" until
-   * 29 November 2026, which is what the brief calls it in all four places it
-   * appears. The media LKMD supplied for it is labelled WESTERN MEGA-RDP-SITE,
-   * and the Randfontein scheme of that name is a different, abandoned
-   * development — so the page was carrying the wrong name and, with it,
-   * somebody else's failure. Renamed on the client's instruction; the exact
-   * scheme and phase are still to be confirmed with LKMD.
+   * Western Mega Project – Top Structures. Published as "Mega City Housing -
+   * Randfontein" until 29 November 2026, which is what the brief calls it in
+   * all four places it appears — but the media LKMD supplied is labelled
+   * WESTERN MEGA-RDP-SITE and the Randfontein scheme of that name is a
+   * different, abandoned development, so the page was carrying somebody
+   * else's failure. It ran as "Westonaria Borwa" while LKMD were asked, and
+   * Shola gave the real name on 7 December 2026.
    *
    * This is a live site, not a finished one: the drone
    * stills are dated 24 October 2026 and the ground photography 16 April
    * 2025, and what they show is earthworks, platform, foundations and surface
-   * beds — civils rather than housing. The alt text says what is in the
-   * frame and nothing about what LKMD's contract covers, because that has not
-   * been confirmed.
+   * beds. The alt text says what is in the frame and nothing about what
+   * LKMD's contract covers; the summary line speaks to the contract.
    */
-  'westonaria-borwa-westonaria': {
+  'western-mega-project-top-structures-westonaria': {
     galleryHeading: 'Platform and foundation works',
-    hero: '/projects/westonaria-borwa-westonaria/hero.jpg',
-    card: '/projects/westonaria-borwa-westonaria/card.jpg',
+    hero: '/projects/western-mega-project-top-structures-westonaria/hero.jpg',
+    card: '/projects/western-mega-project-top-structures-westonaria/card.jpg',
     film: {
-      src: '/video/proj-westonaria-borwa.mp4',
-      poster: '/posters/proj-westonaria-borwa.jpg',
+      src: '/video/proj-western-mega-top-structures.mp4',
+      poster: '/posters/proj-western-mega-top-structures.jpg',
       caption:
         'Aerial film along the reinforced foundations laid out across the site.',
     },
     gallery: [
       {
-        src: '/projects/westonaria-borwa-westonaria/01.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/01.jpg',
         alt: 'The site from the air, foundations and platforms set out '
           + 'beside the existing township.',
         caption: 'Foundations and platforms set out beside the existing '
           + 'township.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/02.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/02.jpg',
         alt: 'Cast foundations and strip footings set out across the '
           + 'prepared platform, seen from the air.',
         caption: 'Strip footings cast across the prepared platform.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/03.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/03.jpg',
         alt: 'Foundations and cast platforms laid out across the cleared '
           + 'site.',
         caption: 'The cleared site, with platforms formed and foundations '
           + 'following.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/04.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/04.jpg',
         alt: 'A large reinforcement raft being fixed, with the team working '
           + 'across it and the neighbouring township beyond.',
         caption: 'A reinforcement raft being fixed, with the township beyond.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/05.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/05.jpg',
         alt: 'A roller and a backhoe working the platform, with the township '
           + 'beyond.',
         caption: 'A roller and backhoe working the platform to level.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/06.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/06.jpg',
         alt: 'The team laying damp-proof sheeting and reinforcement over the '
           + 'foundation bays.',
         caption: 'Damp-proof sheeting and reinforcement laid over the '
           + 'foundation bays.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/07.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/07.jpg',
         alt: 'Excavated foundation trenches set out in a grid, ready for '
           + 'reinforcement.',
         caption: 'Foundation trenches excavated to a grid, ready for steel.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/08.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/08.jpg',
         alt: 'A backhoe working alongside the team as reinforcement is '
           + 'placed.',
         caption: 'Steel placed by hand alongside the machine.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/09.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/09.jpg',
         alt: 'Foundation bays lined with damp-proof membrane and '
           + 'reinforcement, ready for concrete.',
         caption: 'Bays lined and reinforced, ready for concrete.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/10.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/10.jpg',
         alt: 'A long run of reinforced foundation bays laid out across the '
           + 'site.',
         caption: 'A long run of reinforced foundation bays.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/11.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/11.jpg',
         alt: 'Cast surface beds on the prepared platform, with the open veld '
           + 'beyond.',
         caption: 'Surface beds cast and curing on the prepared platform.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/12.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/12.jpg',
         alt: 'Cast surface beds on the prepared ground, with the open veld '
           + 'beyond.',
         caption: 'Completed surface beds, ready for the superstructure.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/13.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/13.jpg',
         alt: 'Foundations and a cast slab beside the existing houses.',
         caption: 'Foundations and a cast slab, with the existing houses '
           + 'alongside.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/14.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/14.jpg',
         alt: 'A roller compacting fill across the building platform.',
         caption: 'Compacting fill across the building platform.',
       },
       {
-        src: '/projects/westonaria-borwa-westonaria/15.jpg',
+        src: '/projects/western-mega-project-top-structures-westonaria/15.jpg',
         alt: 'Damp-proof sheeting being laid over the foundation '
           + 'reinforcement.',
         caption: 'Damp-proof sheeting laid over the foundation reinforcement.',
+      },
+    ],
+  },
+  /*
+   * Believers Family Church, Pretoria West — LKMD's own photographs of the
+   * finished conversion, supplied 4 December 2026 with Website Content & Site
+   * Map V11. Three frames came off a phone at full size; the rest arrived
+   * through WhatsApp at 1600 px and 1200 px, so they are conformed to the
+   * house spec but are softer than the drone work on the other projects.
+   *
+   * The street elevation is the page's hero and leads the gallery, because a
+   * warehouse converted into a church is a story that has to be told from
+   * the street. It had a history before it got there: the frame carries the
+   * church's own sign board, with service times, two telephone numbers, an
+   * email address and a website, so it was held back at first; the client
+   * released it on 4 December as cheap advertising for the congregation;
+   * and on 7 December LKMD asked for the board to come off.
+   *
+   * So it has been taken out rather than blacked out. The cladding behind it
+   * is reconstructed from the wall's own rib texture and its shading above
+   * and below the board, which is why the gable reads as continuous
+   * sheeting. A black rectangle was the literal request and was rejected on
+   * sight — it looks like censorship on a marketing page. The original
+   * plate is kept outside the repo with the rest of the masters.
+   */
+  'believers-family-church-pretoria-west': {
+    galleryHeading: 'The finished church',
+    hero: '/projects/believers-family-church-pretoria-west/hero.jpg',
+    card: '/projects/believers-family-church-pretoria-west/card.jpg',
+    gallery: [
+      {
+        src: '/projects/believers-family-church-pretoria-west/13.jpg',
+        alt: 'The church from the street: a dark industrial shed above a new '
+          + 'white entrance block and canopy, behind a palisade fence.',
+        caption: 'The building from the street. The industrial shed is the '
+          + 'one that was here before; the white entrance block, canopy and '
+          + 'glazed doors below it are new.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/01.jpg',
+        alt: 'The main auditorium, rows of seating facing a timber-clad '
+          + 'platform wall under a lined ceiling.',
+        caption: 'The warehouse volume as it reads now: the roof lined and '
+          + 'insulated, lighting set out on a grid, and the structure left '
+          + 'clear so the full span serves the congregation.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/02.jpg',
+        alt: 'The auditorium from the side aisle, seating and windows '
+          + 'running the length of the hall.',
+        caption: 'The same hall from the side aisle. The windows along the '
+          + 'flank were kept and reglazed, so the room is daylit rather than '
+          + 'lit only from the ceiling.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/03.jpg',
+        alt: 'The raised platform at the front of the auditorium being '
+          + 'carpeted in red.',
+        caption: 'The raised platform being carpeted in the last weeks before '
+          + 'handover, with the timber-clad wall above it already finished.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/04.jpg',
+        alt: 'A carpeted office with a desk, visitor chairs and a sofa.',
+        caption: 'One of the new offices built into the converted building.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/05.jpg',
+        alt: 'The boardroom, with a timber table and leather chairs.',
+        caption: 'The new boardroom, part of the office accommodation added '
+          + 'alongside the worship hall.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/06.jpg',
+        alt: 'A glazed screen set on a low plastered wall, with steps up to '
+          + 'a doorway.',
+        caption: 'A glazed screen on a low wall divides the new accommodation '
+          + 'from the hall without closing off the light.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/07.jpg',
+        alt: 'New ablutions: a urinal and two wall-hung basins against '
+          + 'marble-effect tiling, with mirrors above.',
+        caption: 'New ablution facilities, tiled floor to ceiling so the '
+          + 'surfaces can be cleaned down after a full congregation.',
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/08.jpg',
+        alt: 'A run of twin basins under a long mirror, with a doorway '
+          + 'through to the lobby.',
+        caption: 'The ablution lobby, with the basin run set away from the '
+          + 'cubicles to keep people moving through.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/09.jpg',
+        alt: 'A vessel basin on a vanity unit below a framed mirror.',
+        caption: 'A vanity in one of the private washrooms serving the '
+          + 'offices.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/10.jpg',
+        alt: 'A corner shower enclosure with a black shower panel.',
+        caption: 'A shower in the staff facilities, plumbed in as part of the '
+          + 'new wet services.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/11.jpg',
+        alt: 'A wall-hung WC with a hand shower, in a fully tiled cubicle.',
+        caption: 'Wall-hung sanitaryware throughout, which leaves the floor '
+          + 'clear to wash down.',
+        portrait: true,
+      },
+      {
+        src: '/projects/believers-family-church-pretoria-west/12.jpg',
+        alt: 'Air-conditioning condensers mounted on the profiled cladding '
+          + 'outside, above louvred windows.',
+        caption: 'The industrial envelope kept and worked with: condensers '
+          + 'and louvred windows fixed back to the original profiled '
+          + 'cladding rather than a new skin.',
+        portrait: true,
+      },
+    ],
+  },
+
+  /*
+   * 4 Bedroom Duplex, Copperleaf Estate — twelve frames supplied by LKMD on
+   * 4 December 2026, in the folder they named "Development - Copperleaf".
+   * They arrived through WhatsApp at 1496x844, so they are the softest set on
+   * the site; the originals are worth asking for. The owners are not named,
+   * and no neighbouring house is identifiable in any frame.
+   */
+  'four-bedroom-duplex-copperleaf-estate-centurion': {
+    galleryHeading: 'The completed home',
+    hero: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/hero.jpg',
+    card: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/card.jpg',
+    gallery: [
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/01.jpg',
+        alt: 'The finished house from the street: a double-storey duplex with '
+          + 'white and charcoal elevations and a paved driveway.',
+        caption: 'The completed house from the street, handed over in 2022.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/02.jpg',
+        alt: 'The upper storey and a stone-clad chimney against the sky.',
+        caption: 'The stone-clad chimney runs the full height of the '
+          + 'elevation and carries the braai flue behind it.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/03.jpg',
+        alt: 'The house from the side, showing the charcoal plaster, the '
+          + 'stone chimney and the first-floor windows.',
+        caption: 'The side elevation, where the charcoal plaster and the '
+          + 'stone cladding meet the white upper storey.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/04.jpg',
+        alt: 'The kitchen: white gloss units, a dark tiled splashback, a '
+          + 'peninsula and pendant lights.',
+        caption: 'The kitchen, with the peninsula set to keep the working '
+          + 'run clear of the route through to the living space.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/05.jpg',
+        alt: 'The scullery, an L-shaped dark worktop with overhead cupboards '
+          + 'and a window to a side courtyard.',
+        caption: 'The scullery behind the kitchen, so the appliances and the '
+          + 'washing-up sit out of the main room.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/06.jpg',
+        alt: 'The open-plan living and dining area, with stacking glazed '
+          + 'doors onto the garden.',
+        caption: 'The living and dining space opens onto the garden through '
+          + 'stacking doors, so the two run as one in summer.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/07.jpg',
+        alt: 'A covered patio with a built-in stone-clad braai and folding '
+          + 'doors onto a paved courtyard and lawn.',
+        caption: 'The covered patio and built-in braai, enclosed by folding '
+          + 'doors so it works through the year.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/08.jpg',
+        alt: 'A bedroom with fitted white wardrobes and a door through to an '
+          + 'en-suite.',
+        caption: 'A bedroom with its wardrobes built in and the en-suite '
+          + 'through the far door.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/09.jpg',
+        alt: 'Fitted wardrobes along a bedroom wall, with a window onto the '
+          + 'estate.',
+        caption: 'Joinery fitted wall to wall, which is how the duplex holds '
+          + 'four bedrooms without losing floor space.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/10.jpg',
+        alt: 'A bathroom with a twin vanity under a wide mirror.',
+        caption: 'The family bathroom, with a twin vanity.',
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/11.jpg',
+        alt: 'A freestanding bath beside a glazed shower enclosure.',
+        caption: 'The main en-suite: a freestanding bath beside the shower, '
+          + 'both served off the same wet wall.',
+        portrait: true,
+      },
+      {
+        src: '/projects/four-bedroom-duplex-copperleaf-estate-centurion/12.jpg',
+        alt: 'The garage inside, with a sectional door and its motor.',
+        caption: 'The garage, finished and fitted with an automated sectional '
+          + 'door.',
       },
     ],
   },

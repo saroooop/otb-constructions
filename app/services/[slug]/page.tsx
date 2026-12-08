@@ -5,10 +5,20 @@ import { ArrowRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import CtaBand from '@/components/CtaBand';
-import { services } from '@/lib/site';
+import { services, projectLabel } from '@/lib/site';
 import { getProjects } from '@/lib/db';
 import { brand } from '@/lib/brand';
 import { plateSrcSet } from '@/lib/media';
+
+/**
+ * The related-projects strip on this page is read from the database, so the
+ * page has to be revalidated like the ones that list projects directly. It
+ * was fully static until 7 December, which meant a project renamed in
+ * Supabase kept its old name here until somebody happened to deploy — found
+ * when "Westonaria Borwa" survived on Building Construction after every
+ * other page had moved on.
+ */
+export const revalidate = 60;
 
 /** One page per service, generated from lib/site.ts so the six stay in step. */
 export function generateStaticParams() {
@@ -206,11 +216,11 @@ export default async function ServicePage(
                 <Reveal key={p.slug} delay={(i % 3) * 90}>
                   <Link href={`/projects/${p.slug}`} className="tile" style={{ height: '100%' }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.image} srcSet={plateSrcSet(p.image)} sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={`${p.title} – ${p.town}`} loading="lazy" decoding="async" />
+                    <img src={p.image} srcSet={plateSrcSet(p.image)} sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={projectLabel(p.title, p.town)} loading="lazy" decoding="async" />
                     <span className="tile-body">
                       <span className="tile-rule" style={{ display: 'block' }} />
                       <span className="tile-title" style={{ display: 'block' }}>
-                        {p.title} – {p.town}
+                        {projectLabel(p.title, p.town)}
                       </span>
                       <span className="tile-sub" style={{ display: 'block' }}>
                         {p.province} · {p.sector}
